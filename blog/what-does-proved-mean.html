@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="截至 2026 年 12 月的一份核查记录：区分数学竞赛成绩、形式化、研究证明和奖项程序。">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta property="og:title" content="AI 与数学：一份核查记录 · Ziyue Zhou">
+  <meta property="og:description" content="记录 2024–2026 年几项公开结果，并说明每项结果究竟核查了什么。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ziyuez02.github.io/blog/what-does-proved-mean.html">
+  <title>AI 与数学：一份核查记录 · Ziyue Zhou</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <a class="site-name" href="../index.html"><span class="leaf-mark" aria-hidden="true"></span><span>Ziyue Zhou</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../research.html">Research</a><a class="active" aria-current="page" href="../blog.html">Writing</a><a class="nav-cv" href="../assets/Ziyue_Zhou_CV.pdf">CV</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article>
+      <header class="article-hero">
+        <p class="eyebrow">Source-checked note · 4 December 2026</p>
+        <h1>AI 与数学：一份核查记录</h1>
+        <p class="article-title-en" lang="en">AI and mathematics: a source-checked record</p>
+        <p class="article-deck">同样是“AI 做数学”，竞赛解题、形式化已有证明和提出新证明并不是一回事。</p>
+        <div class="article-meta">
+          <span>约 8 分钟</span>
+          <span>中文</span>
+          <span>资料核查：2026-12-04</span>
+        </div>
+        <nav class="language-switch" aria-label="On this page">
+          <a href="#record">事件记录</a>
+          <a href="#meaning">怎样理解</a>
+          <a href="#sources">来源</a>
+        </nav>
+      </header>
+
+      <div class="article-shell">
+        <section class="article-language" id="record" lang="zh-Hans">
+          <p class="section-label">记录</p>
+          <p class="standfirst">我想保留的不是一张“模型能力排行榜”，而是每件事的输入、输出和核查方式。下面只写公开来源能够支持的内容。</p>
+
+          <section>
+            <h2>2024–2026 年的六项公开结果</h2>
+            <ol class="news-ledger">
+              <li><time datetime="2024-07">2024 年 7 月</time><p><strong>IMO 银牌标准。</strong>Google DeepMind 报告 AlphaProof 与 AlphaGeometry 2 解出当年六道 IMO 题中的四道，得分 28/42。题目先由人翻译成形式语言，部分搜索持续数日。<a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" rel="external">DeepMind 报告</a></p></li>
+              <li><time datetime="2025-07">2025 年 7 月</time><p><strong>IMO 金牌标准。</strong>Gemini Deep Think 直接处理自然语言题目，在正式比赛时限内得到 35/42。IMO 协调员按比赛标准评分。<a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" rel="external">DeepMind 报告</a></p></li>
+              <li><time datetime="2026-09-04">2026 年 9 月 4 日</time><p><strong>费马大定理的形式化。</strong>Anthropic 报告 Claude 在十一天内完成约一千三百万行 Lean 代码。这里被机器核查的是一个早已有证明的定理；新的成果是端到端形式化，而不是重新发现费马大定理。<a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" rel="external">Anthropic 项目说明</a></p></li>
+              <li><time datetime="2026-09-08">2026 年 9 月 8–11 日</time><p><strong>Navier–Stokes。</strong>OpenAI 发布论文和 Lean 形式化，给出官方问题允许的外力情形下的有限时间奇性构造。Clay Mathematics Institute 随后称问题“看来已经解决”，但其状态页仍为 Active，奖项程序也尚未完成。<a href="https://openai.com/index/navier-stokes-solution/" rel="external">OpenAI 材料</a> · <a href="https://www.claymath.org/news/navier-stokes-announcement/" rel="external">Clay 公告</a> · <a href="https://www.claymath.org/millennium/navier-stokes-equation/" rel="external">当前状态</a></p></li>
+              <li><time datetime="2026-11-20">2026 年 11 月 20–21 日</time><p><strong>黎曼猜想。</strong>Levent Alpöge 公布与 Claude 合作得到的 Lean 证明。Lean FRO 与 Mathlib Initiative 随后认证形式陈述、编译结果和导出的证明对象；Clay 的状态页截至本文核查日仍为 Active。<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="external">联合认证</a> · <a href="https://www.claymath.org/millennium/riemann-hypothesis/" rel="external">Clay 状态</a></p></li>
+              <li><time datetime="2026-11-23">2026 年 11 月 23 日</time><p><strong>量子算法。</strong>Google DeepMind 报告多个 Gemini 4 代理改进若干量子算法，并用 Lean 核查关键结论。论文、Lean 库和问题规格同时公开。<a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" rel="external">DeepMind 项目说明</a></p></li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="article-language" id="meaning" lang="zh-Hans">
+          <p class="section-label">怎样理解</p>
+          <section>
+            <h2>先问：核查的命题是什么？</h2>
+            <p>在 Lean 中，先要有一个精确定义的命题 <code>S</code>，再给出一个证明项 <code>p</code>。内核检查的是 <code>p : S</code>：也就是这个证明项是否具有命题 <code>S</code> 对应的类型。这个检查很强，但前提是所写的 <code>S</code> 确实对应原来的数学问题，依赖项和可信内核也没有问题。</p>
+            <p>因此，看到“Lean 检查通过”以后，我还会继续问两件事：形式陈述由谁比对过？证明对象是否能由其他人复现？黎曼猜想的联合认证明确回答了这两点；单纯写着“我们有一份 Lean 文件”则还不够。</p>
+          </section>
+
+          <section>
+            <h2>形式证明与奖项状态回答不同的问题</h2>
+            <p>Clay 的 Active 标签不等于否定一个 Lean 证明。Clay 的奖项规则还要求在合格刊物发表、经过至少两年，并得到数学界的普遍接受。形式核查回答证明对象是否推出指定命题；奖项程序还处理发表、解释、归属和共同体接受。</p>
+            <p>费马大定理的例子又不同。数学结论早已成立，2026 年的记录是把既有证明体系翻译成机器可以逐步核查的形式。把它和一个此前未知问题的新证明放在同一栏里，会掩盖成果本身。</p>
+          </section>
+
+          <section>
+            <h2>我采用的记录方法</h2>
+            <p>读这类新闻时，我先写下精确陈述，再注明输入是自然语言还是形式语言、系统承担了哪一步、谁做了外部检查。公司发布页可以证明“公司报告了什么”，不能单独充当独立确认。</p>
+            <p>对我自己的数学材料也采用同样的标准：计算实验、猜测、证明草稿和已核查的陈述分开标记。如果我不能说清一个结论的假设、结论和核查状态，就不把它写成已经完成的结果。</p>
+          </section>
+        </section>
+
+        <section class="article-sources" id="sources">
+          <p class="section-label">来源</p>
+          <h2>本页使用的主要来源</h2>
+          <p>链接核查于 2026 年 12 月 4 日。公司页面只用于记录其公开声明；状态判断优先参考负责核查的组织和机构。</p>
+          <ul class="source-list">
+            <li><a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" rel="external">Google DeepMind — IMO 2024</a>；<a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" rel="external">IMO 2025</a></li>
+            <li><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" rel="external">Anthropic — Formalizing Fermat’s Last Theorem</a></li>
+            <li><a href="https://openai.com/index/navier-stokes-solution/" rel="external">OpenAI — Navier–Stokes materials</a>；<a href="https://www.claymath.org/news/navier-stokes-announcement/" rel="external">Clay announcement</a>；<a href="https://www.claymath.org/millennium-problems/rules/" rel="external">prize rules</a></li>
+            <li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="external">Lean FRO and Mathlib Initiative — Riemann Hypothesis certification</a>；<a href="https://www.claymath.org/millennium/riemann-hypothesis/" rel="external">Clay status</a></li>
+            <li><a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" rel="external">Google DeepMind — quantum algorithms and formal verification</a></li>
+            <li><a href="https://www.mathunion.org/imu-news/archive/2026/imu-news-137-may-2026" rel="external">IMU — Leiden Declaration on AI and Mathematics</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="leaf-mark small" aria-hidden="true"></span><strong>Ziyue Zhou</strong></div>
+    <p>Source check: 4 December 2026.</p>
+    <div class="footer-links"><a href="../blog.html">All writing</a><a href="mailto:zhouziyue53@gmail.com">Contact</a></div>
+  </footer>
+</body>
+</html>

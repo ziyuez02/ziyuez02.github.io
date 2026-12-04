@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=21mm,bottom=21mm,headheight=14pt]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.88]
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2},ItalicFont=NotoSerifCJK-Regular.ttc,ItalicFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+\setCJKmonofont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2]
+}{
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,tikz,xcolor,booktabs,tabularx,array,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,hyperref,titlesec}
+\definecolor{ink}{HTML}{263630}\definecolor{jade}{HTML}{386B57}
+\definecolor{muted}{HTML}{69766D}\definecolor{paper}{HTML}{F4F0E7}
+\definecolor{gold}{HTML}{B18B45}\definecolor{red}{HTML}{BB5946}
+\definecolor{light}{HTML}{EDF1E7}
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+ pdftitle={Windtree by ziyue — 玩家手册},pdfauthor={ziyue},
+ pdfsubject={写给来玩这片小森林的朋友；含可选数学附录}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}WINDTREE / PLAYER'S GUIDE}
+\fancyhead[R]{\small\sffamily\color{muted}by ziyue}
+\fancyfoot[L]{\scriptsize\sffamily\color{muted}玩家手册\quad /\quad 游戏版本 0.11.0}
+\fancyfoot[R]{\small\sffamily\color{jade}\thepage}
+\renewcommand{\headrulewidth}{.3pt}\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.16}
+\setlist{topsep=4pt,itemsep=4pt,leftmargin=1.6em}
+\titleformat{\section}{\Large\sffamily\bfseries\color{jade}}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\newcommand{\chapterhead}[3]{\pdfbookmark[1]{#2}{#1}\textcolor{gold}{\sffamily\small #1 / #3}\par\vspace{2mm}{\fontsize{27}{33}\selectfont\sffamily\bfseries #2}\par\vspace{3mm}}
+\newtcolorbox{note}[1][]{colback=light,colframe=jade,boxrule=0pt,leftrule=2pt,arc=0mm,left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
+\newtcolorbox{caution}[1][]{colback=paper,colframe=gold,boxrule=0pt,leftrule=2pt,arc=0mm,left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
+\newcommand{\shot}[2]{\begin{center}\includegraphics[width=#1\linewidth]{assets/#2}\end{center}}
+\newcommand{\captionline}[1]{{\footnotesize\color{muted}#1\par}}
+\newcommand{\key}[1]{\textcolor{jade}{\textsf{#1}}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\refn}[1]{\textcolor{jade}{[#1]}}
+\newcommand{\goto}[2]{\hyperref[#1]{#2\ \textcolor{muted}{/ 第\pageref*{#1}页}}}
+\begin{document}
+
+% 1: Cover. Reuse the approved illustration.
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[paper] (current page.south west) rectangle (current page.north east);
+ \fill[jade] ([xshift=20mm,yshift=-29mm]current page.north west) ellipse (3mm and 6mm);
+ \node[anchor=north west,inner sep=0,text=ink,font=\fontsize{48}{52}\selectfont] at ([xshift=31mm,yshift=-18mm]current page.north west) {Windtree};
+ \node[anchor=north west,inner sep=0,text=muted,font=\large\sffamily] at ([xshift=21mm,yshift=-44mm]current page.north west) {风过树林，轨道成诗。};
+ \node[anchor=north west,inner sep=0] at ([xshift=20mm,yshift=-62mm]current page.north west) {\includegraphics[width=170mm,height=188mm]{assets/cover_art.png}};
+ \node[anchor=north west,inner sep=0,text=ink,font=\Large\sffamily\bfseries] at ([xshift=20mm,yshift=-260mm]current page.north west) {玩家手册};
+ \node[anchor=north east,inner sep=0,text=jade,font=\Large] at ([xshift=-20mm,yshift=-260mm]current page.north east) {by ziyue};
+ \node[anchor=south west,inner sep=0,text=muted,font=\small\sffamily] at ([xshift=20mm,yshift=16mm]current page.south west) {探索 / 对决 / 展开 / 聆听\quad ·\quad PLAYER'S GUIDE};
+\end{tikzpicture}
+\null\newpage
+
+% 2: Foreword to players, not a development retrospective.
+\chapterhead{00}{给来玩的朋友}{前言}
+欢迎来我的小森林坐坐。
+
+这里没有怪物，也不用先通过数学考试。你只需要放出一个小点，看它怎样在树林里兜兜转转。撞到障碍，它就转个方向；打开声音，这些碰撞还会变成一串宫、商、角、徵、羽。至于它最后走到哪里，我建议你先猜一下，再按开始。
+
+你可以先把一束风送到灯笼，也可以听一小段声音，寻找能演奏出它的方向。然后随便玩，或拉一个朋友来比一场：同一片森林，同一个起点，两个只差半度的方向，谁会先跑远？不服气，就换个规则再来。有时你会更想留下上一条轨迹，只挪动一点角度，看看两条原本几乎重叠的路，是从哪一撞开始分开的。
+
+玩得好奇了，再去点点 Unfold 和 Surface。前者让一条不断反弹的路变直，后者让你转动一张带孔洞的曲面。名字听起来有点数学，但不用先弄懂它们。先看，先试，觉得奇怪的地方，往往就是有意思的地方。现在还能拖动时间轴，倒回刚才那一撞，慢慢看。
+
+这不是一款必须通关才算玩过的游戏。找到一段喜欢的节奏，一条出乎意料的路，或者一个能把朋友难住的角度，就已经很不错了。漂亮的发现记得留在角度探索图里，也可以做成一道题发给朋友。下次见面，拿出来给我看看。
+
+祝你玩得开心。也希望这片小森林，能让你多问一句：“那再换一点点呢？”
+
+\vspace{4mm}
+\begin{flushright}
+{\large 爱吃树叶的樾大师}\par
+{\small\color{muted}ziyue\quad /\quad 2026 年 9 月}
+\end{flushright}
+\vfill
+\begin{note}
+\textbf{不用从头读到尾}\par
+\goto{start}{马上开玩}\quad ·\quad \goto{song}{给森林寻声}\par
+\goto{replay}{回看这一撞}\quad ·\quad \goto{duel}{和朋友比赛}\par
+\goto{exploremap}{留下探索笔记}\quad ·\quad \goto{friendchallenge}{给朋友出题}\par
+\goto{unfold}{看懂展开}\quad ·\quad \goto{surface}{转一转曲面}\par
+\goto{construction}{亲手拼曲面}\quad ·\quad \goto{sound}{听声音、交换玩法}\quad ·\quad \goto{faq}{遇到问题}\par
+\small 最后的数学附录留给好奇的朋友；不读它，完全不影响游戏。
+\end{note}
+\newpage
+
+% Onboarding and new challenges, all written for players.
+\chapterhead{01}{先送到一盏灯笼}{快速上手}\label{start}
+\textbf{打开游戏。}解压收到的压缩包，用电脑浏览器打开 \texttt{index.html}。收到的是单个 HTML 文件时，也直接用浏览器打开。点首页的 \key{先玩一局}。
+
+\textbf{你这局要做的事：}调节右边的角度，让红点至少撞到障碍物四次，再进入金色灯笼的圆圈。圆圈是目标，不是墙。先试一次，不用提前计算。
+\shot{.78}{11_first_quest.png}
+\captionline{初学挑战缩小了可选角度范围；金色箭头和小地图会指向灯笼。}
+\key{开始 / 暂停}：走一会儿，也可以停下来猜下一步。
+\key{重来}：用当前设置重新出发。\key{播放倍率}只改变播放快慢。
+\begin{note}
+\textbf{没找到也不要紧。}\par
+调整一点角度就能再试，没有次数惩罚。\key{给一点线索}会缩小搜索范围；\key{看一条解法}能装入一个已检查的方向。找到灯笼后，去 \key{看看展开} 或 \key{下一段声音}。
+\end{note}
+\newpage
+
+\chapterhead{02}{给森林找一段声音}{寻声}\label{song}
+点 \key{寻声}，再点 \key{听目标}。你要做的是寻找一个方向，让前几次碰撞按同样的顺序发生。\textbf{横边记为 H，竖边记为 V}；绿色格子表示已经对上，红色表示从这里开始不同。
+\shot{.73}{12_song.png}
+\captionline{共有五段乐句，涉及矩形、十字和 L 形森林；最后一段先隐藏碰撞词。}
+\subsection{先听，再试，再听自己的}
+目标试听把音符按等间隔播放，方便听清顺序。点 \key{听我的}，把本次实际记录也按等间隔重听。\textbf{不要求两条轨道的碰撞间隔一模一样，也不要求猜中唯一角度。}
+
+每个目标都来自程序实际算出的一条轨道，并检查过可由当前角度控件选出的解。错了一次就调整角度再来；也可以换一段、看线索或显示碰撞词。
+\begin{note}
+\textbf{朋友之间怎么玩？}\par
+先让一个人只听声音，另一个人看符号提示。轮流描述“连着横撞”“开始交替了”，一起寻找方向。也可以不开声音，只按 H/V 顺序解谜。
+\end{note}
+\newpage
+
+\chapterhead{03}{刚才那一撞，倒回去看看}{同步回放}\label{replay}
+时间轴不是第二个模拟器。它读取已经走过的路：拖到哪一刻，Wind-tree、Unfold、平面图册和 3D 真轨道就一起回到哪一刻。\textbf{不会重算，也不会改判已经结束的比赛。}
+\shot{.80}{14_replay.png}
+\captionline{竖短线标记碰撞时间。播放回放时，也会按记录中的事件触发声音。}
+\key{上一撞 / 下一撞}可选跟随 A 或 B 的碰撞；\key{−5 秒}回退五个模拟时间单位。想继续当前本局，先 \key{回到记录末端}。已经结束的比赛仍需重来。
+\subsection{两种比较，请别弄混}
+\key{慢放这一段}让两条轨道对齐\textbf{同一时刻}。\key{并排看这两撞}则分别停在两条轨道的第 $k$ 次碰撞：两侧会显示不同的时间。点 \key{回到同一时刻}即可退出这种对照。
+\begin{caution}
+“分岔”不仅比较 H/V，还比较撞到的格子和边。同样的 V，可能来自两堵不同的墙。这里只描述已记录的碰撞差异，不把一次分开当成数学定理的证明。
+\end{caution}
+\newpage
+
+% 4: Exploration, shape selection, ghost challenge.
+\chapterhead{04}{只差一点，路就不一样}{探索森林}\label{forest}
+红点是你发射的粒子，红线是它已经走过的路。画面会跟着它移动；边缘不是墙，森林会继续延伸。右下角的小地图帮你找回起点。
+\shot{.80}{02_billiard.png}
+\captionline{数字“平面位移”表示现在离起点多远，不是一路累计走了多长。}
+\subsection{你的第一张对比图}
+先运行一段时间，点 \key{留一条影子}，再把角度加 $0.25^\circ$，重新开始。淡金色虚线是上一局，红线是这一局。\textbf{找找看：它们最先在哪一次碰撞后走上了不同的路？}
+
+角度可以拖滑杆，也可以直接输入数值。刚开局、还没运动时，你还能在画面上从起点向外拖拽瞄准。改方向会重开，但同一种障碍物下，留下的影子仍可用于比较。
+\subsection{三片森林，都逛一逛}
+\textbf{矩形}：边界最容易看清，适合先练习预测反弹。
+\textbf{十字}：多几处转角，试着猜它会先撞到哪一段边。
+\textbf{L 形}：换成不对称的轮廓，再用同一个角度出发。
+
+换障碍物会重新开始，也会清除旧森林的影子。比较时，最好一次只改一个设置。
+\begin{note}
+\textbf{小挑战 / 找一条安静的路}\par
+把方向设成 $0^\circ$，从默认起点出发：这一行有一条不碰障碍的直走廊。看它一直走远，再换回 $31^\circ$。没有碰撞时，听不到撞击音是正常的。
+\end{note}
+\newpage
+
+% 5: Match rules stated as player goals.
+\chapterhead{05}{一人选一个角度，开赛}{轨道对决}\label{duel}
+点 \key{轨道对决}。你选红 A，朋友选蓝 B；先选比赛规则，再分别输入角度，点 \key{开始}。两条轨道从同一点出发，跑得一样快，区别只在最初的方向。
+\shot{.70}{15_target_duel.png}
+\captionline{分得太远时，画面会自动分屏。也能在“视角”中手动选择“双轨分屏”。}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}X@{}}
+\toprule
+\textbf{想比什么} & \textbf{怎么赢}\\
+\midrule
+先抵达目标 & \textbf{抵达赛}：先完成至少四次撞击，再进入金色灯笼区域者胜。这是默认规则。\\
+谁先跑远 & \textbf{直通走廊挑战}：谁先离起点达到 7 个距离单位，谁赢。绕很多圈但没走远，不占优势。\\
+谁先撞够 & \textbf{碰撞赛}：谁先完成第 40 次撞击，谁赢。并不是撞得越少越好。\\
+谁更接近家 & \textbf{回返赛}：各自完成 50 次撞击后停住，谁离起点更近，谁赢。先停下的一方会等另一方。\\
+\bottomrule
+\end{tabularx}
+
+\textbf{平局也算结果。}相同结果判平局；抵达赛达到模拟时间 $60$，其余比赛达到 $180$，仍未满足条件时，本局结束，不强选赢家。碰到角点而中止时也不判胜负。播放倍率只影响你等待多久，不改变判胜条件。
+\begin{note}
+\textbf{朋友挑战 / 一局不服，就三局}\par
+先试红 $31^\circ$、蓝 $31.5^\circ$。各猜一名赢家，再依次玩几种规则，自己记比分。同一对角度，换个目标，结果也可能不同。
+\end{note}
+\captionline{“首个不同符号”记录碰撞顺序何时分开，不单独判胜；回返赛只比距离，不代表轨道已经严格周期。}
+\newpage
+
+% 6: Unfold explains a visual experience, not implementation.
+\chapterhead{06}{右边拐弯，左边不拐}{Unfold / 展开}\label{unfold}
+先让红点在森林里跑一会儿，再点 \key{Unfold}。不用重新发射：右边仍是原来的反弹路线，左边是\textbf{同一条路线换一种看法}。
+\shot{.82}{03_unfold.png}
+\captionline{一边看反弹，一边看直行。两幅图的碰撞标记对应同一次事件。}
+\subsection{这一页可以怎么玩？}
+\textbf{先猜下一撞。}暂停，看看右边红点前面的障碍，猜下一次撞的是竖边还是横边。
+
+\textbf{再对照标记。}继续运行，到碰撞时看看左边的新标记：\key{V} 表示竖边，\key{H} 表示横边。右边的轨道转了方向，左边却继续直行。
+
+\textbf{和朋友轮流猜。}每人猜三次，看看谁更会“看路”。这是一种你们可以自己玩的小游戏，不需要另找评分按钮。
+\subsection{为什么会变直？}
+可以想象：每次快要碰墙，不让小点反弹，而是把下一份场地沿那条边翻过去。小点就可以直着走进翻过去的那一份。一次次做下去，原来折来折去的路，就在展开后的图里变直了。\refn{1}
+\begin{note}
+\textbf{看两张图，不要比屏幕上的位置。}\par
+左右使用不同的坐标，同一时刻的小点不必画在相同位置。左边的直行也不是“穿墙技能”，而是把反射换了一种表示方式。
+\end{note}
+\newpage
+
+% 7: Surface, player-facing live and topology modes.
+\chapterhead{07}{同一条路，换一个世界看}{Surface / 曲面}\label{surface}
+这一页有三种看法：\key{平面图册}、\key{3D 真轨道} 和 \key{孔洞示意}。前两种跟着同一条轨道走；最后一种只看曲面的拓扑形状。
+\begin{center}
+\begin{minipage}{.49\linewidth}\includegraphics[width=\linewidth]{assets/04_atlas.png}\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\includegraphics[width=\linewidth]{assets/08_live_surface.png}\end{minipage}
+\end{center}
+\captionline{左：四张平面图册。右：真实轨道逐段映射到粘合后的三维网格。}
+\subsection{平面图册：跟着红点“换地图”}
+四张图上的符号 $++,-+,+-,--$ 帮你认出副本。碰到竖边，第一个符号改变；碰到横边，第二个符号改变。红点跨过画面中的空白，是剪开的地图在换页；相应的边粘回去，路线就是连续的。\refn{1}
+\subsection{3D 真轨道：转动曲面，跟住红点}
+先点 \key{开始}，再切到 \key{3D 真轨道}。同一时刻的红点会出现在网格上；改角度或换障碍物，运行的是新参数对应的路线，不是预先录好的动画。
+
+鼠标拖拽旋转，滚轮缩放。背面的路被挡住了，可以打开 \key{淡显背面轨道}；画面太密，就把保留时长改成 12 个时间单位。觉得走得太快，把播放倍率调到 $0.5\times$。
+\subsection{孔洞示意：只看形状，不播放轨道}
+这个按钮保留光滑、容易数孔洞的模型。矩形、十字、L 形分别对应 $g=5,9,6$；这里只展示拓扑外观，不附带任何“示意行走”。
+\begin{caution}
+\textbf{三维画面不是平坦度量本身。}\par
+实时网格是由真实图册粘合得到的三维表示，但可以出现空间重叠，并未保证无自交。画面中两条线交叉，不一定表示曲面上的轨道相交；需要核对时，回到 \key{平面图册}。
+\end{caution}
+\begin{note}
+\textbf{小挑战 / 同一片森林，两条不同的路}\par
+矩形障碍，分别试 $53.8^\circ$ 和 $95.7^\circ$，各运行到 $t\approx20$。比较两条路经过了哪些部分；不要只比较跑得快慢。
+\end{note}
+\newpage
+
+% Construction explorer: player-facing, not a technical changelog.
+\chapterhead{08}{亲手把一片森林拼成曲面}{拼出曲面}\label{construction}
+最上方点 \key{05 拼出曲面}，先看图上方的场景约定。$P$ 是实心障碍，$D$ 是格子中能走的部分，外框不是墙。每一步右侧另有“本步”符号说明；完整符号表可以展开。进入这里会暂停本局，\textbf{不会丢掉原来的轨道}。
+\shot{.80}{09_construction.png}
+\captionline{L 形在四份坐标图中会真的镜像翻转；同编号的角仍是同一个物理角。}
+\subsection{最值得先试的一次：找 L 形的蓝点}
+右侧换成 \key{L 形}，第一步点蓝色凹角。球走的是障碍物\textbf{外侧}：你选中的这一角，球能活动的区域只有 $90^\circ$。到了第四步，点 \key{合并角区}，四份加起来刚好 $360^\circ$，所以拼好后是普通点。
+
+再点一个红色凸角：这次每份是 $270^\circ$，四份一共 $1080^\circ=6\pi$。画面用三行角度格显示它；\textbf{每行是一整圈，不是把三圈硬挤进一个普通圆}。
+\subsection{慢慢看，也可以自动播}
+\key{上一步 / 下一步} 和顶部步骤按钮都可以直接跳转。\key{自动演示} 会依次展示，随时可暂停；第四步的进度条可以来回拖动。第三步还能选择一条边，看看哪两份副本在这条边上相接。
+\begin{note}
+\textbf{小挑战 / 四份地图，为什么不是四个洞？}\par
+分别换矩形、L 形、十字形，数一数红色凸角。第五步输入你猜的 genus，再点 \key{验算}。诀窍是 $g=c+1$，这里 $c$ 是红色凸角数；蓝色凹角不算进去。
+\end{note}
+第六步点 \key{运行真实轨道}，再跳到图册、3D 或 Unfold，看同一条路怎样换一种表示。想逐项读定义和证明，分享包里另有\textbf{《从 Wind-tree 到平移曲面》}，不读也不影响玩。
+\newpage
+
+\chapterhead{08B}{看这些地图真的靠拢}{粘合剧场}
+在 \key{05 拼出曲面} 中选 \key{粘合剧场}，点 \key{播放粘合}。动画不是小球在跑，而是这些地图在改变形状、让对应的边靠在一起。
+\shot{.92}{10_gluing_tori.png}
+\captionline{四种颜色标记四个镜像副本；细线连接将要识别的同名边界点，不是轨道。}
+\subsection{跟着三个动作看}
+先把一个格子的左右对边接起来；再把上下对边接上。这样每份成为带障碍物孔口的环面。然后看不同副本的障碍物竖边怎样配对，最后接横边；所有内边界都粘掉后，就得到紧曲面。
+\subsection{暂停、拖回去、换个角度}
+进度条可以来回拖动，\key{上一步 / 下一步} 停在各个关键时刻。直接拖画面旋转，滚轮缩放，也可以用左右转按钮。右侧“已相接”显示当前哪些对应点已经重合。不要只看最后一帧，慢放中间过程更有意思。
+\begin{note}
+\textbf{小挑战 / 为什么四份不等于四个洞？}\par
+先看矩形，再换 L 形与十字形。四份镜像的数量不变，但墙边的配对更复杂。粘到最后，点 \key{同一网格上的真实轨道}，回到原来的本局。动画不偷换你的轨道。
+\end{note}
+\begin{caution}
+这是连接关系的动态演示，不是柔软材料的物理仿真。中间会改变长度，也可能重叠；不要从投影中数洞或把交叉认成真实交叉。最终使用与“3D 真轨道”相同的粘合网格。
+\end{caution}
+\newpage
+% Sound and sharing settings, not developer/export schema.
+\chapterhead{09}{听一段路，寄一段路}{声音与留念}\label{sound}
+点 \key{开启声音}，把音量放低一些，再让粒子出发。这里的宫、商、角、徵、羽不是背景歌单：\textbf{轨道发生了什么，会参与决定你听见的声音。}
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\han in {0/宫,3/商,6/角,9/徵,12/羽}{
+ \node[fill=light,minimum width=23mm,minimum height=20mm,rounded corners=2mm,text=jade,font=\Large] at (\x,0) {\han};
+}
+\end{tikzpicture}
+\end{center}
+\subsection{让同一片森林自己换音色}
+默认选 \key{自动联动 · 听见碰撞词}。$V$ 表示撞竖直边，$H$ 表示撞水平边。连续三次或更多 $V$，转为低弦短拨；连续三个或更多 $H$，转为竹息长音；连续四次横竖交替，转为山钟应答。变换由真实碰撞词触发，不是每隔几秒随机换声音。
+
+想立即比较，点 \key{试听 VVV}、\key{试听 HHH}、\key{试听 VHVH}。试听不会改动本局轨道；让一段试听结束后再点下一段，比较更清楚。仍可选择固定的松弦、山钟或竹息。
+
+红 A、蓝 B 各自统计，双轨对决时分配左右声道。现在随包提供的是合成音；下一页说明怎样载入自己有权使用的真实录音。
+\begin{note}
+\textbf{小挑战 / 先听，再猜}\par
+闭眼猜它刚才是在连续撞同一类边，还是横竖交替。然后暂停，看碰撞词验证。相同的声音模式不证明物理轨道周期。
+\end{note}
+\subsection{把你的发现发给朋友}
+找到喜欢的路线后，点 \key{导出含回放记录}，把 JSON 文件发给朋友。对方用相同版本的游戏点 \key{导入记录}，就能播放你留下的那段路；不会悄悄用新计算替换原记录。
+
+可以附一句挑战：“先别改角度，猜它会跑向哪里。”也可以截一张图，让朋友尝试调出相似的路线。
+\begin{caution}
+\textbf{它保存的是可重玩的设置，不是视频存档。}\par
+本版新文件会恢复可回放的历史；旧版参数文件仍从头开始。导入回放是只读的，改方向或重来才重新计算。关闭网页前请导出：本局与影子不会自动存盘。特别长的记录会丢弃较早部分，时间轴会显示最早可用时刻。
+\end{caution}
+\newpage
+
+% 9: Useful answers, not release status or build details.
+\chapterhead{09B}{把真实录音放进这片森林}{本地音源}
+\textbf{本包没有捆绑真实古筝、古琴或笛子录音。}有一个经过授权的单音文件时，可以在声音面板展开 \key{真实录音 · 本地音源库}，导入后让它随碰撞发声。文件只在本机解码，不会上传。
+\subsection{第一次导入}
+“分配给”先选默认。选一小段清晰的单音 WAV 或其他浏览器支持的音频，填写原音基频、截取开始时间和时长，再记下作者、来源与许可。\textbf{未知录音不能一律当作 C 音。}C4 约为 $261.63$ Hz；原音不同，应填真实音高，移调后的五声音阶才准确。
+
+点击 \key{试听采样音阶} 检查尾音和音量。\key{应用参数} 更新截取设置。还可以分别给“连续竖撞”“连续横撞”“交替”导入不同录音；空槽先回退到默认录音，再没有就回退合成。
+\subsection{怎样跟游戏一起分享}
+确认录音许可允许再分发，勾选确认框，点 \key{导出含音源的独立 HTML}。新文件把录音一起装入，朋友不必再导入。单音文件建议小于 8 MB，不要把整首音乐当作单音样本。不要随意打包受限商业音源。
+\begin{note}
+\textbf{一个已经找到的候选}\par
+nanliu\_music 在 Freesound 发布了 \emph{GUZHENG -- instrument -- Single Note -- Sound}，页面描述为古筝实录并标注 CC0。\href{https://freesound.org/people/nanliu_music/sounds/847157/}{打开作者的音源页面}；\href{https://creativecommons.org/publicdomain/zero/1.0/}{查看 CC0 说明}。页面需要登录下载。本版未取得该音频，没有试听核实，也没有把它装进游戏。
+\end{note}
+\begin{caution}
+使用一份实录进行移调、滤波或截断，不等于拥有了古筝每种技法的独立实录。想得到更真实的变化，可以用相应授权的不同技法录音，分别分配给碰撞模式。
+\end{caution}
+来源核查日期：2026 年 9 月 12 日。\key{已找到的音源与出处} 按钮也能在游戏里打开这些来源。
+\newpage
+\chapterhead{10}{试过的方向，都会留下线索}{角度探索图}\label{exploremap}
+一次没找到，不必白试。在画面下方的 \key{角度探索图}，每次暂停、结束或换一个方向前，本局都会留下一份记录。寻声会记住匹配了几声；灯笼任务会记住这段路离目标有多近。
+\shot{.96}{16_exploration.png}
+\captionline{先看同一道题里的尝试；需要找其他任务，勾选「看所有任务」。对决以 A 的角度作标记，回放保留双方。}
+\subsection{点回去看，再拿它作比较}
+选一个点或一张记录卡，\key{复盘这一局} 会装入当时的事件历史。\key{用这个方向再试} 恢复原任务与角度，再从起点出发。\key{留下这条影子} 用来和当前同模型的轨道比较，不会重置正在看的路。
+
+绿色勾号表示那一次实际完成了目标；叉号是没有完成；圆点表示暂停的记录。\textbf{每个点只代表一个实际试过的方向。}两个成功点之间没有涂成成功区间，因为那里也许还没试过。
+\begin{note}
+\textbf{自己的小笔记，不是网站排行榜。}\par
+记录只保存在本机浏览器，可关闭保存。最多留 80 次摘要与 10 次完整回放，容量不足时先保留摘要。想长期留着，就展开\key{保存、备份与清理}，点\key{导出探索笔记}。换浏览器或换新版文件后，可以再导入；不要只依赖浏览器记忆。
+\end{note}
+\newpage
+
+\chapterhead{11}{我找到一条路，轮到你了}{出题给朋友}\label{friendchallenge}
+先跑一段你喜欢的轨道，也可以拖动时间轴停在某一刻。点上方的 \key{出题给朋友}，给这道题起个名字、留一句话。
+\begin{center}\includegraphics[width=.84\linewidth]{assets/17_challenge_card.png}\end{center}
+\captionline{卡片配图用于传递题目气氛；真正可玩的文件是 HTML 或 JSON。}
+\subsection{两种题目，都从真实走过的路出发}
+\textbf{寻声：}截取历史开头的 3 至 24 次碰撞作为目标。可以先藏起 H/V，让朋友只听；朋友仍能主动显示符号。
+
+\textbf{灯笼：}把所选时刻最后一段飞行的中点设为目标，再设最低碰撞次数和目标半径。灯笼是标记，不改变墙和反射规则。
+
+设置允许的角度范围和时限后，点 \key{先验证，再生成挑战}。游戏会用你这次的方向重新跑一遍；条件太严，连原路都做不到，就不会生成。\textbf{这是一条数值可行解的检查，不是周期性证明。}
+\begin{note}
+\textbf{推荐发「独立挑战 HTML」。}\par
+朋友用电脑浏览器打开后，直接进入这道题，不必安装或再导入。JSON 更小，但需要先打开游戏，再在\key{收题 / 回传}里导入。分享卡不附带你原来的角度和完整解法；探索笔记与回放文件则会包含它们，不要拿错。
+\end{note}
+\newpage
+
+\chapterhead{12}{收一阵风，回一条路}{解答回传}\label{solutions}
+收到挑战后，像玩普通关卡一样调整方向、尝试、复盘。\textbf{无需找到出题人原来的角度；任何满足条件的方向都算成功。}
+
+完成后，点 \key{导出我的成功解答}，署上你的名字，把 JSON 文件发回去。出题人在 \key{收题 / 回传} 中导入，自己的电脑会重新计算这条方向，显示碰撞数和所用的模拟时间；还可以播放复算出的轨道。
+\begin{note}
+\textbf{两种成绩，各有意思。}\par
+一条路也许更快，另一条路也许碰撞更少。回执把两项成绩分别列出来，不强行合成一个总分。提示使用次数是玩家自报，不是防作弊记录。
+\end{note}
+\subsection{什么会被核验，什么不会？}
+程序不直接相信文件里写着“我只用了 1 秒”；它根据随附的题目和发射角重新计算。核验对象是\textbf{这条方向是否满足这道题}，而不是证明对方没有看源码、没有提前知道答案。它是朋友之间的游戏，不是联网反作弊比赛。
+
+如果导入的文件格式、角度范围或引擎版本不兼容，会拒绝载入。对方自制的题目也可能无解；格式检查不能证明一份陌生卡一定有解。遇到这种情况，让朋友再用原来的轨道验证一次。
+\subsection{本地文件，还是网站链接？}
+没有公开网站时，就发独立挑战 HTML。\key{复制网站挑战链接}只在游戏已经从真实网站打开时工作；本地文件地址不是朋友能访问的链接。
+
+手机界面底部有发射和微调快捷键；双轨分屏在窄屏时上下排列。复杂曲面与长时间回放仍建议用电脑。手机聊天软件的文件预览不等于浏览器，预览不运行时请下载后改用电脑打开。
+\begin{caution}
+\textbf{记得把漂亮的题留给彼此。}\par
+导出的明信片 PNG 只是一张图片，不能点击游玩；随图附上挑战 HTML 或 JSON。浏览器中的收藏、笔记不会自动同步到朋友的设备。
+\end{caution}
+\newpage
+
+\chapterhead{13}{卡住了？看看这里}{随手查}\label{faq}
+\subsection{打开文件，却只看到文字或空白}
+先确认已经解压，并打开的是 \texttt{index.html}，不是说明书或源码。聊天软件的附件预览不一定能运行游戏；把文件保存后，改用电脑浏览器打开。
+\subsection{为什么没有声音？}
+点 \key{开启声音}，检查游戏音量和设备音量，再看看有没有真的发生碰撞。一直沿走廊前进而没有撞击时，碰撞音本来就不会响。
+\subsection{红点停住了，是坏了吗？}
+先看下方状态栏。可能是暂停、比赛已经结束，或遇到了角点。\textbf{角点}就是两条边交会的尖角；这里不强行替粒子选一个反弹方向，换一点角度再来即可。切到别的浏览器标签后也会暂停，回来点 \key{开始} 继续。
+\subsection{切个设置，怎么又从头开始了？}
+修改角度、障碍物或比赛规则会重开；开始新对决或点击“回到单轨探索”也会重开。对决后直接切到 Wind-tree、Unfold 或 Surface 只是换视图，保留双轨本局。进入“拼出曲面”会先暂停，原来的位置不会丢失。想保留路线，先 \key{留一条影子} 或 \key{导出含回放记录}。
+\subsection{两条轨道跑得太远，看不清了}
+对决的“视角”选 \key{双轨分屏}，两边分别跟随各自的粒子。小地图可以帮你判断它们离起点多远。
+\subsection{3D 转起来很慢，或者暂时显示不了}
+可以点 \key{兼容模式}，或先切回 \key{平面图册}。转动过慢时缩短轨迹保留时长，关掉其他较占资源的网页。两种渲染方式读取的是同一条轨道。
+\vfill
+\begin{note}
+\textbf{几个顺手的快捷键}\par
+\key{空格}：开始 / 暂停\qquad \key{R}：重来\qquad \key{1--5}：切换五个页面\par
+\key{左右方向键}：前后碰撞跳转（构造页中仍用于切步骤）\par
+\small 正在输入角度等数值时，先退出输入框，再用快捷键。
+\end{note}
+\newpage
+
+% 10: Theorems stay in a clearly optional appendix.
+\chapterhead{14}{森林背后，还有一点数学}{可选附录}\label{math}
+\captionline{这两页不影响开玩。想知道“为什么”的朋友，可以从这里继续。}
+{\small
+\textbf{展开为什么有效？}若碰撞边的单位法向量为 $n$，入射、出射速度满足
+\[
+ v^+=v^- -2\langle v^-,n\rangle n.
+\]
+本游戏的障碍物各边都平行于坐标轴，因此只需四种方向副本。沿相应边粘合后，不经过角点的反弹轨道就对应平移曲面上的定向直线流。单条轨道的展开坐标满足 $u(t)=p_0+t v_0$，其中 $v_0=(\cos\theta,\sin\theta)$，速度为 1。\refn{1} §3.2
+
+\textbf{为什么会有不同数量的孔洞？}对本游戏的单个单连通正交障碍物，记凸角数为 $c$。每个障碍凸角在四副本展开后给出角度 $6\pi$ 的点，即二阶零点；凹角展开后为正则点。所以
+\[
+ X\in\mathcal H(\underbrace{2,\ldots,2}_{c\text{ 个}}),\qquad
+ 2g-2=2c,\qquad g=c+1.
+\]
+矩形、十字、L 形的凸角数分别为 $4,8,5$，故亏格分别为 $5,9,6$。这里的数值按游戏中实际障碍物的角数计算。
+}
+\begin{note}
+\textbf{Kerckhoff--Masur--Smillie 定理}\ \refn{2,3}\par
+\small 设 $(X,\omega)$ 是任意紧致连通平移曲面，$\omega$ 是非零全纯一形式。对 Lebesgue 几乎处处的方向 $\theta$，非奇异定向流唯一遍历，其唯一不变 Borel 概率测度是归一化的平坦面积测度。此处采用非奇异流的通常约定，不把零点补成静止点。
+\end{note}
+\begin{note}
+\textbf{经典矩形 wind-tree 的扩散定理}\ \refn{1}, Theorem 1\par
+\small 对任意 $a,b\in(0,1)$，在每个 $m\in\Z^2$ 放置中心为 $m$、边长 $a,b$ 的轴对齐矩形，记其外部为 $T(a,b)$。对 Lebesgue 几乎处处的方向 $\theta$，对每个具有无限正向轨道的 $p\in T(a,b)$，单位速度 billiard 流满足
+\[
+ \limsup_{T\to+\infty}
+ \frac{\log\|\phi_T^\theta(p)-p\|}{\log T}=\frac23.
+\]
+零位移时，可按扩展实数约定取 $\log0=-\infty$。
+\end{note}
+{\small\textbf{玩的时候怎样理解？}这不是“任何方向都均匀铺满”，也不是“每一刻都恰好跑出 $T^{2/3}$ 的距离”。一次短跑或近回返不能验证这些渐近结论；矩形的扩散定理也不能直接套到十字与 L 形上。}
+\newpage
+
+% 11: References oriented by readers' questions.
+\chapterhead{15}{好奇心的下一站}{出处与延伸阅读}\label{refs}
+不用把这几篇论文读完才算玩懂。不过，屏幕里那些看着简单的线，确实能把人带到很远的地方。
+
+\subsection{想知道：反弹为什么能变成直行？}
+\textbf{[1]} Vincent Delecroix, Pascal Hubert, Samuel Lelièvre.\par
+\emph{Diffusion for the periodic wind-tree model}.\par
+Annales scientifiques de l’École Normale Supérieure \textbf{47}(6), 2014, 1085--1110.
+
+展开与曲面构造见 \textbf{§3.2}；矩形模型的 $2/3$ 扩散结论见\textbf{已发表版 Theorem 1，p.~1086}。
+
+\href{https://doi.org/10.24033/asens.2234}{期刊出处：10.24033/asens.2234}\par
+\href{https://www.labri.fr/perso/vdelecro/grenoble_school/refs/DelecroixHubertLelievre-2014-DiffusionForThePeriodicWindtreeModel.pdf}{打开作者所在机构提供的已发表版 PDF}
+
+\subsection{想知道：一条轨道会怎样遍历曲面？}
+\textbf{[2]} Steven Kerckhoff, Howard Masur, John Smillie.\par
+\emph{Ergodicity of billiard flows and quadratic differentials}.\par
+Annals of Mathematics (2) \textbf{124}(2), 1986, 293--311.
+
+这是前页 KMS 定理的原始出处。
+\href{https://doi.org/10.2307/1971280}{期刊出处：10.2307/1971280}
+
+\textbf{[3]} Sébastien Gouëzel, Erwan Lanneau.\par
+\emph{Un théorème de Kerckhoff, Masur et Smillie : unique ergodicité sur les surfaces plates}. 2006.
+
+一份讲解上述定理的法语证明笔记。
+\href{https://arxiv.org/abs/math/0611827}{打开笔记：arXiv:math/0611827}
+
+\vfill
+\begin{note}
+\textbf{愿你找到一条，值得叫朋友过来看看的路。}\par
+Windtree by \textbf{ziyue}\par
+前言：\textbf{爱吃树叶的樾大师}
+\end{note}
+\captionline{封面为 AI 辅助创作的幻想插画；角度探索图与挑战卡配图来自 0.11.0；其他保留玩法的截图沿用前版。封面是想象，不代表全部游戏功能。}
+\end{document}

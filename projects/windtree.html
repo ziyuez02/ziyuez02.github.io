@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Windtree is an experimental browser game by Ziyue Zhou about periodic billiards, collision words, and translation surfaces.">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta property="og:title" content="Windtree · A mathematical game by Ziyue Zhou">
+  <meta property="og:description" content="A browser game about periodic billiards, collision words, and translation surfaces.">
+  <meta property="og:image" content="https://ziyuez02.github.io/assets/windtree-cover.png">
+  <title>Windtree · Ziyue Zhou</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-name" href="../index.html"><span class="leaf-mark" aria-hidden="true"></span><span>Ziyue Zhou</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../blog.html">Writing</a><a class="nav-cv" href="../assets/Ziyue_Zhou_CV.pdf">CV</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">Mathematical game · Version 0.11.0</p>
+        <h1>Windtree</h1>
+        <p class="lead">A browser game about periodic billiards and translation surfaces.</p>
+        <p>Choose an angle, follow the billiard trajectory, record its collision word, and compare the orbit with its unfolded straight-line model.</p>
+        <div class="hero-actions"><a class="button warm" href="../games/windtree/index.html">中文版</a><a class="button ghost" href="../games/windtree/en/index.html">Play in English</a><a class="quiet-link" href="#downloads">Guides &amp; downloads</a></div>
+      </div>
+      <figure class="project-cover"><img src="../assets/windtree-cover.png" alt="Windtree cover art: a cat, a lantern, and geometric surfaces unfolding across a night sky" width="512" height="759"></figure>
+    </section>
+
+    <section class="project-facts" aria-label="Project facts">
+      <div class="fact"><span class="meta-label">Format</span><strong>Standalone HTML</strong></div>
+      <div class="fact"><span class="meta-label">Technology</span><strong>Canvas &amp; WebGL</strong></div>
+      <div class="fact"><span class="meta-label">Languages</span><strong>中文 &amp; English</strong></div>
+      <div class="fact"><span class="meta-label">Released</span><strong>September 2026</strong></div>
+    </section>
+
+    <section class="project-story">
+      <p class="section-label">The idea</p>
+      <div class="project-story-copy">
+        <h2>One orbit, several descriptions</h2>
+        <p>In the classical wind-tree model, a particle travels through an infinite periodic array of rectangular obstacles. Every collision contributes a horizontal or vertical letter. In Windtree, that symbolic itinerary becomes both a visual trail and a phrase of sound.</p>
+        <p>The same orbit is shown as a billiard path, a straight line in an unfolding, and a trajectory on a glued surface. Switching between these views is the main mathematical point of the game.</p>
+      </div>
+    </section>
+
+    <div class="project-screenshot"><img src="../assets/windtree-interface.png" alt="Windtree angle exploration view, showing a billiard trajectory and the saved attempts below it" width="1460" height="2329" loading="lazy"></div>
+
+    <section class="project-story">
+      <p class="section-label">Version 0.11.0</p>
+      <div class="project-story-copy">
+        <h2>Numerical exploration and exported challenges</h2>
+        <p>The angle explorer records discrete attempts without pretending that the untested intervals between them have been proved. A successful orbit can become a portable challenge: the game verifies the creator's sample locally, removes the original angle, and exports a standalone HTML file for a friend.</p>
+        <p>A returned solution is simulated again by the creator's copy instead of trusting metrics stored in the file. The exchange is entirely local and offline.</p>
+        <p class="caveat">The challenge check is a feasible numerical sample in the current floating-point engine, not an exact geometric proof. The three-dimensional view represents the gluing, but is not claimed to be a globally embedded isometric surface.</p>
+      </div>
+    </section>
+
+    <section class="page-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-heading"><p class="section-label">Play &amp; read</p><div><h2 id="downloads-title">Choose a language</h2><p>Both game editions are complete standalone pages with no account, analytics, or server component. The current PDF guides are in Chinese.</p></div></div>
+      <div class="download-list">
+        <a class="download-item" href="../games/windtree/index.html"><strong>中文版</strong><span>完整中文游戏 · 单文件 · 可离线运行</span></a>
+        <a class="download-item" href="../games/windtree/en/index.html"><strong>English edition</strong><span>Complete English interface · standalone HTML</span></a>
+        <a class="download-item" href="../games/windtree/Windtree_player_guide_zh.pdf"><strong>Player guide</strong><span>Chinese · PDF · 19 pages</span></a>
+        <a class="download-item" href="../games/windtree/Windtree_mathematical_notes_zh.pdf"><strong>Mathematical notes</strong><span>Chinese · PDF · 22 pages</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="leaf-mark small" aria-hidden="true"></span><strong>Windtree · Ziyue Zhou</strong></div><p>Version 0.11.0 · September 2026.</p><div class="footer-links"><a href="../projects.html">All projects</a><a href="mailto:zhouziyue53@gmail.com">Contact</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个用通俗语言解释收益、风险与资产配置的个人量化观察台。">
+  <meta name="theme-color" content="#10231f">
+  <title>枝桠 · 个人量化观察台</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" aria-label="主导航">
+    <a class="brand" href="../index.html" aria-label="返回 Ziyue Zhou 主页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>枝桠</strong><small>QUANT NOTES</small></span>
+    </a>
+    <nav class="main-nav">
+      <button class="nav-item active" type="button" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>今日概览</span></button>
+      <button class="nav-item" type="button" data-view="portfolio"><span class="nav-icon" aria-hidden="true">◫</span><span>我的组合</span></button>
+      <button class="nav-item" type="button" data-view="learn"><span class="nav-icon" aria-hidden="true">?</span><span>术语小词典</span></button>
+      <button class="nav-item" type="button" data-view="method"><span class="nav-icon" aria-hidden="true">◎</span><span>它怎么算的</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div><strong>演示模式</strong><p>使用虚构的延迟数据<br>不会进行任何交易</p></div></div>
+    <a class="back-link" href="../index.html">返回个人主页</a>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="menu-button" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
+      <div><p class="date-line" id="date-line">星期一 · 2026年9月14日</p><p class="data-line"><span></span> 演示数据 · 并非实时行情</p></div>
+      <div class="top-actions">
+        <button class="explain-toggle active" id="explain-toggle" type="button" aria-pressed="true"><span aria-hidden="true">文</span> 显示通俗解释</button>
+        <button class="avatar-button" type="button" title="数据仅保存在当前浏览器">Z</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="view active" id="view-overview" data-view-panel="overview">
+        <header class="page-heading">
+          <div><p class="eyebrow">DAILY BRIEF · 每日简报</p><h1>早上好，Ziyue。</h1><p>不用盯盘。这里先告诉你：发生了什么，以及是否需要留意。</p></div>
+          <button class="primary-button" id="open-editor-overview" type="button"><span>＋</span> 调整模拟组合</button>
+        </header>
+
+        <section class="brief-card" aria-labelledby="brief-title">
+          <div class="brief-label"><span class="spark" aria-hidden="true">✦</span><div><p>今日解读</p><small>由可检查的规则生成</small></div></div>
+          <div class="brief-copy">
+            <h2 id="brief-title">组合小幅波动，风险仍在正常范围。</h2>
+            <p id="brief-text">今天的变化主要来自股票部分；债券和现金降低了整体波动。目前没有触发需要行动的规则。</p>
+            <div class="brief-action"><span aria-hidden="true">✓</span><strong>今日建议：无需操作</strong><small>保持原有配置，继续观察。</small></div>
+          </div>
+          <div class="brief-stamp" aria-hidden="true">NO<br>ACTION</div>
+        </section>
+
+        <section class="metric-grid" aria-label="组合关键数字">
+          <article class="metric-card"><div class="metric-title"><span>组合总值</span><button class="term-button" data-term="组合总值" type="button">?</button></div><p class="metric-value" id="total-value">€24,860</p><p class="metric-change positive" id="daily-change">+€82 <span>今天</span></p><p class="plain-explanation">把所有资产按今天的价格加在一起。</p></article>
+          <article class="metric-card"><div class="metric-title"><span>本月收益</span><button class="term-button" data-term="收益率" type="button">?</button></div><p class="metric-value" id="month-return">+1.7%</p><p class="metric-change positive" id="month-euro">约 +€416 <span>本月</span></p><p class="plain-explanation">如果月初是 €100，现在大约是 €101.70。</p></article>
+          <article class="metric-card"><div class="metric-title"><span>目前回撤</span><button class="term-button" data-term="回撤" type="button">?</button></div><p class="metric-value" id="drawdown">−2.4%</p><p class="metric-change neutral"><span>距离近期最高点</span></p><p class="plain-explanation">像从山顶往下走了 2.4%，还不等于永久亏损。</p></article>
+          <article class="metric-card"><div class="metric-title"><span>风险温度</span><button class="term-button" data-term="波动率" type="button">?</button></div><p class="metric-value risk-value"><i id="risk-dot"></i><span id="risk-label">中等</span></p><p class="metric-change neutral"><span id="risk-context">近 30 天波动正常</span></p><p class="plain-explanation">描述价格摇晃得多厉害，不是天气预报。</p></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel performance-panel">
+            <header class="panel-heading"><div><p class="panel-kicker">PERFORMANCE</p><h2>组合走势</h2></div><div class="period-switch" role="group" aria-label="时间范围"><button type="button" data-period="1M">1月</button><button class="active" type="button" data-period="3M">3月</button><button type="button" data-period="1Y">1年</button></div></header>
+            <div class="chart-legend"><span><i class="legend-portfolio"></i>你的组合</span><span><i class="legend-benchmark"></i>简单基准</span><button class="term-button" data-term="基准" type="button">?</button></div>
+            <div class="line-chart-wrap"><svg id="line-chart" class="line-chart" viewBox="0 0 720 280" role="img" aria-label="组合与简单基准的模拟走势"></svg></div>
+            <p class="chart-caption plain-explanation">两条线都从 100 出发，所以可以直接比较谁涨得更多，而不是比较价格高低。</p>
+          </article>
+          <article class="panel allocation-panel">
+            <header class="panel-heading"><div><p class="panel-kicker">ALLOCATION</p><h2>钱放在哪里</h2></div><button class="text-button" id="open-editor-allocation" type="button">调整</button></header>
+            <div class="allocation-visual"><div class="donut" id="allocation-donut" role="img" aria-label="模拟组合资产分配图"><div><strong id="donut-center">60%</strong><span>成长资产</span></div></div><ul class="allocation-list" id="allocation-list"></ul></div>
+            <p class="chart-caption plain-explanation">不同资产不会永远同涨同跌；分开摆放，是为了避免一次判断错误伤得太重。</p>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel"><header class="panel-heading"><div><p class="panel-kicker">RISK CHECK</p><h2>今天需要留意什么</h2></div><span class="all-clear" id="alert-count">1 项提醒</span></header><div class="alert-list" id="alert-list"></div></article>
+          <article class="panel lesson-card"><div class="lesson-number">01</div><p class="panel-kicker">TODAY'S 60-SECOND LESSON</p><h2>上涨不等于低风险</h2><p>一项资产最近涨得很好，只说明它过去上涨了。它可能同时变得更昂贵、更集中，也可能上下晃动得更猛烈。</p><button class="lesson-link" type="button" data-jump-term="风险">用 60 秒理解“风险”</button></article>
+        </section>
+        <footer class="disclaimer"><span aria-hidden="true">i</span><p><strong>这是什么：</strong>一个学习与研究原型，帮助你整理数据、认识风险。<strong>这不是什么：</strong>实时行情、收益承诺或个性化投资建议。所有数字均为演示。</p></footer>
+      </section>
+
+      <section class="view" id="view-portfolio" data-view-panel="portfolio" hidden>
+        <header class="page-heading compact"><div><p class="eyebrow">PAPER PORTFOLIO · 虚拟组合</p><h1>我的组合</h1><p>先在纸面上练习。你改动的是模拟比例，不会发生真实交易。</p></div><button class="primary-button" id="open-editor-portfolio" type="button"><span>✎</span> 编辑比例</button></header>
+        <section class="portfolio-summary"><div><small>资产数量</small><strong id="asset-count">5</strong></div><div><small>股票类占比</small><strong id="equity-share">60%</strong></div><div><small>防守类占比</small><strong id="defensive-share">40%</strong></div><div><small>比例合计</small><strong id="weight-total">100%</strong></div></section>
+        <section class="panel holdings-panel"><header class="panel-heading"><div><p class="panel-kicker">HOLDINGS</p><h2>当前持有的模拟资产</h2></div><p class="table-note">金额 = 总值 × 比例</p></header><div class="table-scroll"><table><thead><tr><th>资产</th><th>它是什么</th><th>比例</th><th>模拟金额</th><th>今日</th><th>本月</th><th>主要作用</th></tr></thead><tbody id="holdings-body"></tbody></table></div></section>
+        <section class="explain-banner"><div class="explain-icon" aria-hidden="true">≠</div><div><h2>比例相同，不代表风险相同</h2><p>€1,000 的股票通常比 €1,000 的现金晃动更大。因此“放了多少钱”和“承担了多少风险”是两件不同的事。</p></div></section>
+      </section>
+
+      <section class="view" id="view-learn" data-view-panel="learn" hidden>
+        <header class="page-heading compact"><div><p class="eyebrow">PLAIN-LANGUAGE GLOSSARY</p><h1>术语小词典</h1><p>不假设你学过金融。先说人话，再给正式含义。</p></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="term-search" type="search" placeholder="搜索：回撤、ETF、风险……"></label></header>
+        <div class="term-grid" id="term-grid"></div><p class="empty-search" id="empty-search" hidden>没有找到这个词。你可以先从“收益率”或“风险”开始。</p>
+      </section>
+
+      <section class="view" id="view-method" data-view-panel="method" hidden>
+        <header class="page-heading compact"><div><p class="eyebrow">TRANSPARENT BY DESIGN</p><h1>它怎么算的</h1><p>所有重要数字都可以追溯到输入数据和明确的计算规则。</p></div></header>
+        <section class="method-flow" aria-label="数据处理流程"><article><span>01</span><h2>价格数据</h2><p>程序读取每项资产在两个日期的价格。</p></article><i aria-hidden="true">→</i><article><span>02</span><h2>确定性计算</h2><p>普通代码计算收益、仓位、回撤和警报。</p></article><i aria-hidden="true">→</i><article><span>03</span><h2>规则说明</h2><p>界面把计算结果改写成简短提示。</p></article><i aria-hidden="true">→</i><article><span>04</span><h2>由你决定</h2><p>系统可以提醒，但不替你买卖。</p></article></section>
+        <section class="formula-grid"><article class="formula-card"><p class="panel-kicker">RETURN · 收益率</p><div class="formula">(现在价值 − 原来价值) ÷ 原来价值</div><p>例：€100 变成 €105，收益率就是 5%。</p></article><article class="formula-card"><p class="panel-kicker">WEIGHT · 仓位比例</p><div class="formula">某项资产价值 ÷ 组合总值</div><p>例：总共 €100，其中股票 €40，股票比例就是 40%。</p></article><article class="formula-card"><p class="panel-kicker">DRAWDOWN · 回撤</p><div class="formula">(当前价值 − 历史高点) ÷ 历史高点</div><p>例：从 €120 跌到 €90，回撤是 −25%。</p></article></section>
+        <section class="rules-panel"><div><p class="panel-kicker">CURRENT DEMO RULES</p><h2>目前的提醒规则</h2></div><ul><li><span>集中度</span>任一资产超过 45%，发出提醒。</li><li><span>股票比例</span>股票类资产超过 70%，提示整体可能更容易波动。</li><li><span>单日变化</span>任一资产一天变化超过 ±2%，提示检查原因。</li><li><span>行动原则</span>没有规则被触发时，默认显示“无需操作”。</li></ul></section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="editor-dialog" id="portfolio-dialog"><form method="dialog" id="portfolio-form"><header><div><p class="eyebrow">PAPER PORTFOLIO</p><h2>调整模拟组合</h2><p>拖动比例，合计必须等于 100%。</p></div><button class="close-button" value="cancel" aria-label="关闭">×</button></header><div class="weight-editor" id="weight-editor"></div><div class="editor-total"><span>当前合计</span><strong id="editor-total">100%</strong></div><p class="editor-error" id="editor-error" role="alert"></p><footer><button class="secondary-button" value="cancel">取消</button><button class="primary-button" id="save-portfolio" value="default">保存模拟组合</button></footer></form></dialog>
+  <dialog class="term-dialog" id="term-dialog"><article><button class="close-button" id="close-term" type="button" aria-label="关闭">×</button><p class="eyebrow">PLAIN LANGUAGE</p><h2 id="dialog-term-title"></h2><p class="term-plain" id="dialog-term-plain"></p><div class="term-detail"><strong>稍正式一点</strong><p id="dialog-term-detail"></p></div></article></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">模拟组合已保存</div>
+  <script src="app.js"></script>
+</body>
+</html>

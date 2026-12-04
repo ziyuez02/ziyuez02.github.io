@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A bilingual reading note on Jean-Christophe Yoccoz's 2009–2010 Collège de France course on generalized interval exchanges, renormalization, and linearization.">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Returning an interval to itself · Ziyue Zhou">
+  <meta property="og:description" content="A bilingual reading note on Yoccoz's 2009–2010 Collège de France course.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ziyuez02.github.io/blog/reading-yoccoz.html">
+  <title>Returning an interval to itself · Ziyue Zhou</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-name" href="../index.html" aria-label="Ziyue Zhou, home">
+      <span class="leaf-mark" aria-hidden="true"></span><span>Ziyue Zhou</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../talks.html">Talks</a><a href="../notes.html">Notes</a><a href="../projects.html">Projects</a><a class="active" aria-current="page" href="../blog.html">Blog</a><a class="nav-cv" href="../assets/Ziyue_Zhou_CV.pdf">CV <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="page-hero post-hero">
+      <div>
+        <p class="eyebrow">Reading notes · Dynamics</p>
+        <h1><span lang="zh-Hans">把一条区间<br>折回自身</span></h1>
+      </div>
+      <div>
+        <p class="page-intro" lang="en">Returning an interval to itself: reading Yoccoz on generalized interval exchanges, renormalization, and linearization.</p>
+        <p class="post-meta"><time datetime="2026-09-14">14 September 2026</time> · Editorial draft · 中文 / English</p>
+        <nav class="language-switch" aria-label="Choose article language">
+          <a class="quiet-link" href="#zh">中文</a>
+          <a class="quiet-link" href="#en">English</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="caveat draft-notice" role="note">
+        <strong>编辑说明 / Editorial note.</strong>
+        本文是经 AI 协助整理的编辑草稿，尚待作者逐句审阅、补充个人观点并核对数学细节；请勿将它视为正式讲义或定稿。
+        <span lang="en">This is an AI-assisted editorial draft awaiting the author's line-by-line review, personal additions, and mathematical checking. It is not a set of lecture notes or a finished publication.</span>
+      </div>
+
+      <article class="post-shell" id="zh" lang="zh-Hans" aria-labelledby="zh-title">
+        <p class="section-label">中文</p>
+        <h2 id="zh-title">重整化看见尺度，线性化辨认形状</h2>
+
+        <p class="post-lede">2009 年 11 月至 2010 年 2 月，Jean-Christophe Yoccoz 在 Collège de France 讲了十次关于广义区间交换的课程。官方议程称这组课程为“广义区间交换的重整化”，年度总结却以“广义区间交换的线性化”为题。这两个名称并不冲突：一个让系统反复回到更小的区间，另一个追问经过这种缩放之后，一个非线性的变形何时仍与原来的平移模型光滑等价。</p>
+
+        <h3>先把区间剪开</h3>
+        <p>普通的区间交换变换从一个有界区间出发，把它切成有限段，再以平移的方式重新排列。广义区间交换保留同样的分段次序，却允许每一段由保向的同胚——在光滑问题中是微分同胚——送到目标区间。于是，长度与排列不再是全部信息：每一支怎样伸缩，也进入了动力学。</p>
+
+        <p>这里最容易误解的词是“广义”。它不是随意放宽定义，而是把一个刚性的分段平移模型放进更大的光滑空间，再问哪些扰动只是换了坐标，哪些扰动真正改变了系统。这正是共轭问题：能否找到一个坐标变化 <span aria-label="h composed with T equals T zero composed with h">h ∘ T = T₀ ∘ h</span>，把扰动后的系统送回标准模型？</p>
+
+        <h3>为什么要不断返回</h3>
+        <p>Rauzy–Veech 归纳取一个较短的子区间，考察原变换在其中的首次返回映射；再对新的映射重复这件事。每一步都丢掉一些尺度，却留下新的长度数据和组合数据。反复迭代后，动力学被记录成 Rauzy 图中的一条无穷路径。这是区间交换版本的连分数直觉：与其一次看完所有轨道，不如观察系统在越来越细的尺度上如何重现自己。</p>
+
+        <p>重整化因此不只是压缩图片。它把长期轨道问题改写成一串可比较的有限步骤，也把丢失正则性的“小除数”现象显露出来。Yoccoz 的年度总结用一种 restricted Roth 型条件控制这条归纳路径；在两区间情形，它与圆周旋转和经典 Roth 型条件相呼应。更高组合型中的条件则由 Rauzy–Veech 数据以及相关线性余循环表达。</p>
+
+        <h3>从非线性方程到上同调方程</h3>
+        <p>直接求共轭是一个非线性问题。把坐标变化和系统都写成标准模型附近的小扰动，一阶近似会导向上同调方程，形式上可写成 <span aria-label="u composed with T zero minus u equals phi">u ∘ T₀ − u = φ</span>。它是原共轭方程的线性影子：先判断给定误差 <span aria-label="phi">φ</span> 是否来自某个坐标修正 <span aria-label="u">u</span>，再设法返回非线性世界。</p>
+
+        <p>困难恰好发生在“再返回”这一步。解出线性方程并不自动给出真正的共轭，还要处理端点处的相容性、有限阶 jet 所记录的障碍以及正则性损失。Marmi、Moussa 与 Yoccoz 后来发表于 <cite>Annals of Mathematics</cite> 的定理，在 restricted Roth 型和明确的光滑性、端点切触条件下，描述了标准区间交换附近的局部共轭类，并给出其有限余维。这里的关键词不是“所有扰动都能拉直”，而是：可以辨认出恰好哪些方向对应于换坐标。</p>
+
+        <h3>区间背后有一张曲面</h3>
+        <p>区间交换也是平移曲面上直线流的横截面首次返回映射。悬挂构造把一维的切割与排列变成带有限个标记奇点的曲面；曲面的亏格与奇点数由组合数据决定。这一来，归纳中的矩阵、上同调障碍与共轭类的余维，不再只是区间上的技术记号，而开始反映曲面的拓扑与几何。</p>
+
+        <p>这是我希望保留的阅读方法：从一门具体课程或一篇刚出现的论文出发，只挑一个承重结构，把术语拆开，再把读者送回原始文献。Carlos Matheus 在 2010 年 3 月的博文中也从这组课程与预印本出发，先把一般问题缩到圆周微分同胚，再展示上同调方程与 Schwarzian 导数如何参与从线性到非线性的过渡。本文借鉴的是这种“事件—概念—文献”的写法，叙述与措辞均重新组织。</p>
+
+        <h3>留给下一次阅读的问题</h3>
+        <p>一个值得继续追的线索是：Rauzy–Veech 归纳控制上同调方程的方式，怎样在平移曲面的语言中变得自然？另一个是：端点 jet 的障碍究竟记录了什么几何信息？真正有用的阅读笔记不必假装替代证明；它应该准确标出下一步该去哪里读。</p>
+      </article>
+
+      <article class="post-shell" id="en" lang="en" aria-labelledby="en-title">
+        <p class="section-label">English</p>
+        <h2 id="en-title">Renormalization reveals scale; linearization recognizes shape</h2>
+
+        <p class="post-lede">Between November 2009 and February 2010, Jean-Christophe Yoccoz gave ten lectures at the Collège de France on generalized interval exchanges. The official agenda calls the series “Renormalization of generalized interval exchanges,” while the annual summary is headed “Linearization of generalized interval exchanges.” The two descriptions point to complementary scales: first make the system return on a smaller interval; then ask when a nonlinear deformation is still smoothly the same as its translation model.</p>
+
+        <h3>Begin by cutting an interval</h3>
+        <p>A standard interval exchange transformation cuts a bounded interval into finitely many pieces and rearranges them by translations. A generalized interval exchange keeps the piecewise ordering but allows each branch to be an orientation-preserving homeomorphism—or a diffeomorphism when smoothness matters. Lengths and permutations no longer tell the whole story: the distortion inside each branch becomes dynamical data.</p>
+
+        <p>“Generalized” is therefore not an invitation to abandon structure. It places a rigid piecewise-translation model inside a larger smooth space and asks which perturbations merely change coordinates and which ones change the dynamics. This is the conjugacy problem: can one find a coordinate change satisfying <span aria-label="h composed with T equals T zero composed with h">h ∘ T = T₀ ∘ h</span>?</p>
+
+        <h3>Why keep returning?</h3>
+        <p>Rauzy–Veech induction passes to a shorter subinterval and takes the first-return map there, then repeats. A step discards a scale while producing new length and combinatorial data. Iteration records the dynamics as an infinite path in a Rauzy diagram. The guiding intuition resembles continued fractions: instead of surveying every orbit at once, watch how the system reappears at successively finer scales.</p>
+
+        <p>Renormalization is thus more than resizing a picture. It turns long orbit questions into a sequence of comparable finite operations, and it exposes the small-divisor effects that can cost regularity. In Yoccoz’s annual summary, a restricted Roth-type condition controls the induction path. For two intervals, the picture echoes circle rotations and the classical Roth condition; for richer combinatorics, the condition is expressed through Rauzy–Veech data and its associated linear cocycle.</p>
+
+        <h3>The linear shadow of a nonlinear equation</h3>
+        <p>Solving for a conjugacy directly is nonlinear. Write both the coordinate change and the map as small perturbations of a standard model and the first-order approximation leads to a cohomological equation, schematically <span aria-label="u composed with T zero minus u equals phi">u ∘ T₀ − u = φ</span>. It asks whether an error term <span aria-label="phi">φ</span> comes from an infinitesimal change of coordinates <span aria-label="u">u</span>.</p>
+
+        <p>The difficult part is returning from that linear shadow. A solution of the cohomological equation does not automatically yield a genuine conjugacy: endpoint compatibility, obstructions encoded by finite jets, and loss of regularity still have to be controlled. The theorem later published by Marmi, Moussa, and Yoccoz in the <cite>Annals of Mathematics</cite> describes the local conjugacy class near a standard interval exchange under restricted Roth-type, smoothness, and tangency hypotheses, and shows that this class has an explicitly computable finite codimension. The message is not that every perturbation can be straightened; it is that one can identify precisely the directions that amount to changing coordinates.</p>
+
+        <h3>The surface behind the interval</h3>
+        <p>An interval exchange also appears as the first-return map of a straight-line flow on a translation surface. Suspension turns one-dimensional cutting and rearranging into a surface with finitely many marked singularities; the genus and number of marked points are determined by the combinatorics. The induction matrices, cohomological obstructions, and codimension of a conjugacy class then begin to reflect topology and geometry rather than looking like technical bookkeeping on an interval.</p>
+
+        <p>This is the reading practice I want these notes to preserve: begin with a particular lecture series or a newly posted paper, isolate one load-bearing mechanism, unpack its vocabulary, and then return the reader to primary sources. Carlos Matheus’s March 2010 post follows that impulse from this course and preprint, narrowing the general problem to circle diffeomorphisms before showing how the cohomological equation and the Schwarzian derivative help bridge the linear and nonlinear problems. I borrow the event–concept–literature rhythm, not his wording or detailed organization.</p>
+
+        <h3>Questions for the next reading</h3>
+        <p>One thread to follow is how Rauzy–Veech induction controls cohomological equations in the language of translation surfaces. Another is what geometric information is carried by the endpoint-jet obstructions. A useful reading note need not pretend to replace a proof; it should mark, accurately, where to read next.</p>
+      </article>
+    </section>
+
+    <section class="page-section" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <p class="section-label">Sources</p>
+        <div>
+          <h2 id="sources-title">Primary trail / 原始文献</h2>
+          <p>课程事实与数学表述以官方档案和原论文为准；Carlos Matheus 的文章仅作为写作方法与历史语境的参考。</p>
+        </div>
+      </div>
+      <ol class="references">
+        <li><a href="https://www.college-de-france.fr/fr/agenda/cours/renormalisation-des-echanges-intervalles-generalises" rel="external">Collège de France: <cite>Renormalisation des échanges d’intervalles généralisés</cite></a> — official schedule for the ten lectures, 18 November 2009–3 February 2010.</li>
+        <li><a href="https://www.college-de-france.fr/sites/default/files/documents/jean-christophe-yoccoz/UPL61493_Yoccoz.pdf" rel="external">Jean-Christophe Yoccoz, 2009–2010 annual summary: <cite>Linéarisation des échanges d’intervalles généralisés</cite></a> — definitions, renormalization framework, hypotheses, and theorem summary.</li>
+        <li><a href="https://annals.math.princeton.edu/2012/176-3/p05" rel="external">Stefano Marmi, Pierre Moussa, and Jean-Christophe Yoccoz, <cite>Linearization of generalized interval exchange maps</cite></a>, <cite>Annals of Mathematics</cite> 176 (2012), 1583–1646; <a href="https://arxiv.org/abs/1003.1191" rel="external">preprint</a>.</li>
+        <li><a href="https://www.numdam.org/item/AST_2009__326__387_0/" rel="external">Jean-Christophe Yoccoz, <cite>Échanges d’intervalles et surfaces de translation</cite></a>, Séminaire Bourbaki, Astérisque 326 (2009), 387–409.</li>
+        <li><a href="https://matheuscmss.wordpress.com/2010/03/21/the-local-linearization-problem-of-generalized-interval-exchange-maps/" rel="external">Carlos Matheus, <cite>The local linearization problem of generalized interval exchange maps</cite></a>, 21 March 2010 — an expository route through the circle case, explicitly based in part on notes from Yoccoz’s course.</li>
+      </ol>
+      <p class="post-meta">Sources checked 14 September 2026. Mathematical notation is schematic; consult the cited theorem for its complete hypotheses and conventions.</p>
+      <p><a class="arrow-link" href="../blog.html"><span aria-hidden="true">←</span> Back to the blog</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="leaf-mark small" aria-hidden="true"></span><strong>Ziyue Zhou</strong></div>
+    <p>Reading mathematics from courses, papers, and the questions between them.</p>
+    <div class="footer-links"><a href="mailto:zhouziyue53@gmail.com">Email</a><a href="../assets/Ziyue_Zhou_CV.pdf">CV</a></div>
+  </footer>
+</body>
+</html>

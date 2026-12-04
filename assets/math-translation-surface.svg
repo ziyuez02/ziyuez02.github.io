@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="translation-title translation-desc">
+  <title id="translation-title">Translation surface from an octagon</title>
+  <desc id="translation-desc">A flat octagon with four pairs of opposite sides identified by translation. A straight trajectory leaves one side and re-enters through its paired side.</desc>
+  <defs>
+    <marker id="trajectory-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ba5b45"/>
+    </marker>
+  </defs>
+
+  <circle cx="360" cy="230" r="174" fill="none" stroke="#a9b49c" stroke-width="1" stroke-dasharray="3 9" opacity=".65"/>
+
+  <path d="M250 80 H470 L585 170 V290 L470 380 H250 L135 290 V170 Z"
+        fill="#e9e4d8" stroke="#173c32" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Opposite sides carry the same colour and letter. -->
+  <g fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M278 80 H442 M442 380 H278" stroke="#ba5b45"/>
+    <path d="M491 97 L565 155 M229 363 L155 305" stroke="#315f50"/>
+    <path d="M585 194 V266 M135 266 V194" stroke="#bd9850"/>
+    <path d="M565 305 L491 363 M155 155 L229 97" stroke="#68736c"/>
+  </g>
+
+  <!-- Arrowheads indicate the orientations used in the gluings. -->
+  <g fill="none" stroke="#faf8f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M349 75 l10 5 -10 5 M371 375 l-10 5 10 5"/>
+    <path d="M522 119 l8 10 -13 -1 M198 341 l-8 -10 13 1"/>
+    <path d="M580 221 l5 10 5 -10 M130 239 l5 -10 5 10"/>
+    <path d="M531 331 l-11 5 3 -12 M189 129 l11 -5 -3 12"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="360" y="65" fill="#ba5b45">a</text>
+    <text x="360" y="406" fill="#ba5b45">a</text>
+    <text x="545" y="103" fill="#315f50">b</text>
+    <text x="175" y="369" fill="#315f50">b</text>
+    <text x="613" y="235" fill="#9b7736">c</text>
+    <text x="107" y="235" fill="#9b7736">c</text>
+    <text x="545" y="370" fill="#68736c">d</text>
+    <text x="175" y="102" fill="#68736c">d</text>
+  </g>
+
+  <!-- Two collinear pieces represent one geodesic across a glued edge. -->
+  <g fill="none" stroke="#ba5b45" stroke-width="3.2" stroke-linecap="round" marker-end="url(#trajectory-arrow)">
+    <path d="M190 335 L579 207"/>
+    <path d="M141 207 L494 91"/>
+  </g>
+  <circle cx="190" cy="335" r="6" fill="#faf8f1" stroke="#ba5b45" stroke-width="3"/>
+  <circle cx="579" cy="207" r="4" fill="#ba5b45"/>
+  <circle cx="141" cy="207" r="4" fill="#ba5b45"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#68736c">
+    <text x="28" y="34">EDGE IDENTIFICATIONS</text>
+    <text x="512" y="430">STRAIGHT-LINE FLOW</text>
+  </g>
+</svg>

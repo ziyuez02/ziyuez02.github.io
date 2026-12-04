@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="ribbon-title ribbon-desc">
+  <title id="ribbon-title">A two-cylinder ribbon graph in H(2)</title>
+  <desc id="ribbon-desc">The genus-two example from Elements de surface de translation: one vertex of degree six, with cyclic order sigma equals s1 through s6, and three loop edges paired by alpha.</desc>
+
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ba5b45"/>
+    </marker>
+    <marker id="order-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#bd9850"/>
+    </marker>
+  </defs>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.15" fill="#68736c">
+    <text x="34" y="34">A TWO-CYLINDER RIBBON GRAPH</text>
+    <text x="714" y="34" text-anchor="end">ℋ(2)</text>
+  </g>
+
+  <!-- The two short faces of the H(2) example are gently distinguished. -->
+  <path d="M394 212 C300 155 305 76 400 62 C495 76 500 155 406 212 Z" fill="#eee4d2" opacity=".48"/>
+  <path d="M394 228 C300 285 305 382 400 398 C495 382 500 285 406 228 Z" fill="#dfe5da" opacity=".56"/>
+
+  <!-- Wide under-strokes expose the ribbon carried by each graph edge. -->
+  <g fill="none" stroke="#dfe5da" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M410 220 C610 215 700 105 590 55 C485 8 315 8 210 55 C100 105 190 215 390 220"/>
+    <path d="M394 212 C300 155 305 76 400 62 C495 76 500 155 406 212"/>
+    <path d="M394 228 C300 285 305 382 400 398 C495 382 500 285 406 228"/>
+  </g>
+  <g fill="none" stroke="#315f50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M410 220 C610 215 700 105 590 55 C485 8 315 8 210 55 C100 105 190 215 390 220"/>
+    <path d="M394 212 C300 155 305 76 400 62 C495 76 500 155 406 212"/>
+    <path d="M394 228 C300 285 305 382 400 398 C495 382 500 285 406 228"/>
+  </g>
+
+  <!-- Horizontal orientation: outgoing and incoming half-edges alternate. -->
+  <g fill="none" stroke="#ba5b45" stroke-width="2.2" stroke-linecap="round" marker-end="url(#flow-arrow)">
+    <path d="M454 217 C480 214 505 208 529 199"/>
+    <path d="M382 201 C363 183 349 164 342 144"/>
+    <path d="M382 239 C363 258 349 279 342 301"/>
+  </g>
+
+  <!-- A vertex is a disc; the marked arc records the cyclic order of its six half-edges. -->
+  <circle cx="400" cy="220" r="18" fill="#f3f0e8" stroke="#173c32" stroke-width="2.3"/>
+  <path d="M388 233 A18 18 0 1 1 415 226" fill="none" stroke="#bd9850" stroke-width="1.7" marker-end="url(#order-arrow)"/>
+  <circle cx="400" cy="220" r="5.5" fill="#ba5b45"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#315f50">
+    <text x="430" y="218">s₁</text>
+    <text x="416" y="194">s₂</text>
+    <text x="363" y="194">s₃</text>
+    <text x="348" y="218">s₄</text>
+    <text x="362" y="253">s₅</text>
+    <text x="416" y="253">s₆</text>
+  </g>
+
+  <g font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="21" font-style="italic" fill="#173c32">
+    <text x="614" y="88">ℓ₁</text>
+    <text x="400" y="119" text-anchor="middle">ℓ₂</text>
+    <text x="400" y="346" text-anchor="middle">ℓ₃</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#68736c">
+    <text x="34" y="421">σ = (s₁ s₂ s₃ s₄ s₅ s₆)</text>
+    <text x="766" y="421" text-anchor="end">α = (s₁ s₄)(s₂ s₃)(s₅ s₆)</text>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">The Seventh Bridge cover</title>
+  <desc id="desc">Seven bridge arches cross a dark river beneath two slightly misaligned geometric grids.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102a2a"/>
+      <stop offset="0.62" stop-color="#183d3a"/>
+      <stop offset="1" stop-color="#0b2225"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#153235"/>
+      <stop offset="1" stop-color="#07191d"/>
+    </linearGradient>
+    <pattern id="chartA" width="82" height="82" patternUnits="userSpaceOnUse">
+      <path d="M82 0H0V82" fill="none" stroke="#d7c9a7" stroke-width="1" opacity=".14"/>
+      <circle cx="0" cy="0" r="2.5" fill="#d7c9a7" opacity=".32"/>
+    </pattern>
+    <pattern id="chartB" width="82" height="82" patternUnits="userSpaceOnUse" patternTransform="rotate(4 400 500) translate(19 -9)">
+      <path d="M82 0H0V82" fill="none" stroke="#c66a4a" stroke-width="1" opacity=".15"/>
+      <circle cx="0" cy="0" r="2.5" fill="#c66a4a" opacity=".38"/>
+    </pattern>
+    <mask id="bridgeMask">
+      <rect x="0" y="0" width="800" height="1200" fill="black"/>
+      <rect x="48" y="741" width="704" height="224" fill="white"/>
+      <g fill="black">
+        <path d="M67 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M165 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M263 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M361 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M459 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M557 966V844a40 40 0 0 1 80 0v122Z"/>
+        <path d="M655 966V844a40 40 0 0 1 80 0v122Z"/>
+      </g>
+    </mask>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#sky)"/>
+  <rect x="0" y="0" width="430" height="750" fill="url(#chartA)"/>
+  <rect x="370" y="0" width="430" height="750" fill="url(#chartB)"/>
+  <path d="M399 0C388 174 417 308 398 455S419 682 401 824" fill="none" stroke="#c99a59" stroke-width="1.5" stroke-dasharray="4 10" opacity=".72"/>
+  <circle cx="400" cy="560" r="7" fill="#d1a35e" filter="url(#softGlow)" opacity=".7"/>
+  <circle cx="400" cy="560" r="3" fill="#f1d6a0"/>
+
+  <g fill="#f5efe1">
+    <text x="70" y="136" font-family="Songti SC, STSong, serif" font-size="30" letter-spacing="8">周子樾</text>
+    <text x="70" y="264" font-family="Songti SC, STSong, serif" font-size="108" font-weight="600" letter-spacing="12">第七桥</text>
+    <text x="75" y="315" font-family="Avenir Next, Helvetica, sans-serif" font-size="21" letter-spacing="6">THE SEVENTH BRIDGE</text>
+  </g>
+  <text x="73" y="388" fill="#d6c9aa" font-family="Avenir Next, Helvetica, sans-serif" font-size="15" letter-spacing="4">A NOVEL IN PROGRESS</text>
+
+  <path d="M0 718C146 701 252 733 388 716S650 692 800 720V1200H0Z" fill="url(#river)"/>
+  <rect x="48" y="741" width="704" height="224" rx="2" fill="#1a2426" mask="url(#bridgeMask)"/>
+  <path d="M48 742H752M48 770H752" stroke="#c8b993" stroke-width="2" opacity=".55"/>
+  <path d="M48 966H752" stroke="#c8b993" stroke-width="2" opacity=".24"/>
+  <g fill="#d2a05a">
+    <circle cx="107" cy="777" r="3"/><circle cx="205" cy="777" r="3"/><circle cx="303" cy="777" r="3"/>
+    <circle cx="401" cy="777" r="3"/><circle cx="499" cy="777" r="3"/><circle cx="597" cy="777" r="3"/><circle cx="695" cy="777" r="3"/>
+  </g>
+  <g fill="none" stroke="#a9c0b9" stroke-width="1.2" opacity=".25">
+    <path d="M31 1009C160 980 239 1035 361 1013S604 979 781 1016"/>
+    <path d="M-8 1055C130 1024 247 1083 390 1051S636 1030 814 1063"/>
+    <path d="M9 1122C176 1095 258 1147 430 1118S651 1105 796 1128"/>
+  </g>
+  <g fill="#c9b98f" font-family="Avenir Next, Helvetica, sans-serif" font-size="12" letter-spacing="2" text-anchor="middle" opacity=".74">
+    <text x="107" y="997">I</text><text x="205" y="997">II</text><text x="303" y="997">III</text>
+    <text x="401" y="997">IV</text><text x="499" y="997">V</text><text x="597" y="997">VI</text><text x="695" y="997">VII</text>
+  </g>
+  <text x="400" y="1161" fill="#aebbb4" font-family="Avenir Next, Helvetica, sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">MATHEMATICS · MEMORY · REALITY</text>
+</svg>

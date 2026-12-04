@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "generatedWith": "0.10.0",
+  "goals": {
+    "rectangle": {
+      "x": 4.4415788993179905,
+      "y": 1.5374841606968317,
+      "radius": 0.36,
+      "minImpacts": 4,
+      "witness": 31,
+      "timeLimit": 60,
+      "name": "Lantern after four turns",
+      "witnessTime": 5.789999999999999,
+      "verifiedAngleCount": 42,
+      "window": [
+        28,
+        34
+      ]
+    },
+    "lshape": {
+      "x": 0.000929477603702572,
+      "y": -2.0761889049893765,
+      "radius": 0.36,
+      "minImpacts": 4,
+      "witness": 34,
+      "timeLimit": 60,
+      "name": "L-shaped corridor",
+      "witnessTime": 6.84,
+      "verifiedAngleCount": 25,
+      "window": [
+        31,
+        37
+      ]
+    },
+    "cross": {
+      "x": 2.78793625363949,
+      "y": 1.7818664138192877,
+      "radius": 0.36,
+      "minImpacts": 4,
+      "witness": 28.5,
+      "timeLimit": 60,
+      "name": "Crossroads",
+      "witnessTime": 7.74466426914516,
+      "verifiedAngleCount": 18,
+      "window": [
+        25.5,
+        31.5
+      ]
+    }
+  },
+  "songs": [
+    {
+      "id": "first-song",
+      "shape": "rectangle",
+      "witness": 31,
+      "name": "Two horizontal, two vertical",
+      "word": "HHVV",
+      "timeLimit": 40,
+      "window": [
+        26,
+        36
+      ],
+      "start": 28.7,
+      "hidden": false,
+      "witnessTime": 3.5232328595902977,
+      "verifiedAngleCount": 47
+    },
+    {
+      "id": "turn-song",
+      "shape": "rectangle",
+      "witness": 53.8,
+      "name": "Hear the turn",
+      "word": "VVHHHV",
+      "timeLimit": 40,
+      "window": [
+        48,
+        59
+      ],
+      "start": 51.5,
+      "hidden": false,
+      "witnessTime": 7.856341810431109,
+      "verifiedAngleCount": 9
+    },
+    {
+      "id": "cross-song",
+      "shape": "cross",
+      "witness": 31,
+      "name": "Answer among the crossroads",
+      "word": "HVHVHV",
+      "timeLimit": 40,
+      "window": [
+        26,
+        36
+      ],
+      "start": 28.7,
+      "hidden": false,
+      "witnessTime": 5.448177964995591,
+      "verifiedAngleCount": 19
+    },
+    {
+      "id": "l-song",
+      "shape": "lshape",
+      "witness": 34,
+      "name": "Seven notes in an L-shape",
+      "word": "HVVVHHH",
+      "timeLimit": 40,
+      "window": [
+        29,
+        39
+      ],
+      "start": 31.7,
+      "hidden": false,
+      "witnessTime": 7.206815349384746,
+      "verifiedAngleCount": 21
+    },
+    {
+      "id": "hidden-song",
+      "shape": "rectangle",
+      "witness": 24.5,
+      "name": "Find the path by ear alone",
+      "word": "VHHHHV",
+      "timeLimit": 40,
+      "window": [
+        20,
+        30
+      ],
+      "start": 22.2,
+      "hidden": true,
+      "witnessTime": 8.81356191376643,
+      "verifiedAngleCount": 6
+    }
+  ]
+}

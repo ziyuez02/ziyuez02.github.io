@@ -1,0 +1,759 @@
+% Compile twice with XeLaTeX. Requires Noto CJK (not distributed here).
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx}
+\usepackage{fontspec,setspace,microtype,xcolor,tikz,tcolorbox,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\tcbuselibrary{breakable,skins}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\setmonofont{lmmono10-regular.otf}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2},ItalicFont=NotoSerifCJK-Regular.ttc,ItalicFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+\setCJKmonofont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2]
+}{
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+}
+\definecolor{jade}{HTML}{386B57}
+\definecolor{rust}{HTML}{BB5946}
+\definecolor{blue}{HTML}{467E9C}
+\definecolor{gold}{HTML}{B18B45}
+\definecolor{paper}{HTML}{F8F6EE}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=blue,citecolor=jade,pdftitle={从 Wind-tree 到平移曲面},pdfauthor={ziyue},pdfsubject={四副本展开、奇点、亏格与整数覆盖}}
+\setstretch{1.12}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{jade}Windtree · 数学笔记}
+\fancyhead[R]{\small\color{jade}ziyue}
+\fancyfoot[L]{\small\color{gray}四副本展开 / 自含构造}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ctexset{section={format=\Large\bfseries\color{jade}},subsection={format=\large\bfseries},subsubsection={format=\normalsize\bfseries}}
+\newtheoremstyle{plaincn}{7pt}{5pt}{\normalfont}{} {\bfseries}{。}{.4em}{}
+\theoremstyle{plaincn}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\newtcolorbox{focusbox}[1][]{enhanced,breakable,colback=paper,colframe=jade!40,boxrule=.5pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}\newcommand{\HH}{\mathcal H}
+\newcommand{\Int}{\operatorname{int}}\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\id}{\mathrm{id}}
+\newcommand{\ep}{\varepsilon}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vv}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\source}[1]{\par{\small\color{gray}文献定位：#1}\par}
+\begin{document}
+\begin{titlepage}
+\vspace*{13mm}
+{\small\sffamily\color{jade}WINDTREE BY ZIYUE \quad / \quad MATHEMATICAL FOUNDATIONS}\par
+\vspace{13mm}
+{\Huge\bfseries 从 Wind-tree\\[3mm]到平移曲面}\par
+\vspace{8mm}
+{\Large 四副本展开、奇点、亏格与整数覆盖}\par
+\vspace{4mm}
+{\large Une construction auto-contenue}\par
+\vspace{15mm}
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Latex]
+\foreach \x/\name/\col in {0/Rectangle/jade,4/L-shape/blue,8/Cross/rust}{
+ \draw[rounded corners=3pt,draw=\col!50,fill=paper] (\x,0) rectangle +(3.1,3.7);
+ \node[font=\small\sffamily,\col] at (\x+1.55,3.32){\name};
+}
+\draw[fill=jade!17,draw=jade,thick] (.85,1.15) rectangle (2.25,2.50);
+\foreach \p in {(.85,1.15),(2.25,1.15),(2.25,2.50),(.85,2.50)}\fill[rust] \p circle (2pt);
+\draw[fill=blue!12,draw=blue,thick] (4.75,1.0)--(6.45,1.0)--(6.45,1.65)--(5.4,1.65)--(5.4,2.7)--(4.75,2.7)--cycle;
+\foreach \p in {(4.75,1),(6.45,1),(6.45,1.65),(5.4,2.7),(4.75,2.7)}\fill[rust] \p circle (2pt);
+\fill[blue] (5.4,1.65) circle (2.6pt);
+\draw[fill=rust!12,draw=rust,thick] (9.2,.9)--(9.9,.9)--(9.9,1.5)--(10.5,1.5)--(10.5,2.2)--(9.9,2.2)--(9.9,2.8)--(9.2,2.8)--(9.2,2.2)--(8.6,2.2)--(8.6,1.5)--(9.2,1.5)--cycle;
+\foreach \p in {(9.2,.9),(9.9,.9),(10.5,1.5),(10.5,2.2),(9.9,2.8),(9.2,2.8),(8.6,2.2),(8.6,1.5)}\fill[rust] \p circle(2pt);
+\foreach \p in {(9.9,1.5),(9.9,2.2),(9.2,2.2),(9.2,1.5)}\fill[blue] \p circle(2.5pt);
+\node at (1.55,.45){$g=5$};\node at (5.55,.45){$g=6$};\node at (9.55,.45){$g=9$};
+\draw[->,jade,thick] (1.55,-.25)--(1.55,-1.05);
+\draw[->,blue,thick] (5.55,-.25)--(5.55,-1.05);
+\draw[->,rust,thick] (9.55,-.25)--(9.55,-1.05);
+\node[align=center,font=\large] at (5.55,-1.8){四份镜像 $\longrightarrow$ 平移粘合\\[2mm]$4\beta=6\pi\ \text{或}\ 2\pi\qquad g=c+1$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\begin{focusbox}
+\textbf{这篇文本回答什么？} 从周期平面中的一个直角障碍物出发，严格构造承载 billiard 轨道的平移曲面；证明为什么四份足够、为什么凸角产生二阶零点、为什么三种障碍物得到不同的 genus，以及原森林中的位移如何由一个整数覆盖记录。
+\end{focusbox}
+\vspace{5mm}
+{\large ziyue}\hfill{2026 年 9 月 12 日}\par
+{\small 配套游戏：Windtree 0.9.0；数学内容可独立阅读。}
+\end{titlepage}
+\setcounter{page}{1}
+\section*{阅读说明与自含范围}
+\addcontentsline{toc}{section}{阅读说明与自含范围}
+正文从障碍物、多边形商空间和平移坐标开始，给出构造及所用命题的证明。无需预先读过 wind-tree 论文，也不假定熟悉 translation surface、stratum 或 deck cocycle 的语言。只使用基础复分析和基础曲面拓扑：多边形的角度公式、闭可定向曲面的 $\chi=2-2g$、覆盖的路径提升，以及 $H_1$ 是基本群的交换化。这里的 $g$ 是曲面的亏格（genus）。
+
+本文研究的是\textbf{每个格子内一个、不碰格子边界的简单轴对齐直角障碍物}。矩形、L 形、十字形全部包含在这一范围内。反射副本数为四，不要求障碍物本身具有镜面对称性。正文不是对任意多边形、圆形散射体或含孔障碍物的无条件断言。
+
+本构造属于标准的 Katok--Zemliakov unfolding。经典矩形 wind-tree 的具体构造见 Delecroix--Hubert--Lelièvre \cite[\S3.1--3.2, Lemma 1]{DHL}；对称直角障碍物的版本见 Pardo \cite[\S2.4, Figure 5 后]{Pardo}。本文把游戏所需的一般单个直角多边形情形直接证明出来，特别区分\textbf{凹角对应的正则标记点}与真正的零点。
+
+正文的结论不依赖 KMS 唯一遍历性定理或 $2/3$ 扩散定理。最后的选读附录仅精确陈述这两个\textbf{外部定理}并给出处，不把它们冒充本文已证明的结果。
+
+\begin{focusbox}
+\textbf{三种对象必须分开。}\quad $X_\infty(P)$ 是整个森林展开后的非紧曲面；$X(P)$ 是它的紧周期商；$X(P)\to\R^3$ 的电脑画面只是额外选择的可视化映射。前两者的定义不依赖怎样在屏幕上画洞。
+\end{focusbox}
+\vspace{3mm}
+\tableofcontents
+
+
+\clearpage
+\section*{先认识对象与符号}
+\addcontentsline{toc}{section}{先认识对象与符号}
+\textbf{本篇只固定一种设置：}平面以单位方格周期重复；每格有一个简单、无孔、轴对齐的直角多边形障碍物，且不碰方格边。球在障碍物\emph{外部}以单位速前进。本文不给角点碰撞指定反射结果。
+
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\linewidth}{@{}p{42mm}X@{}}
+\toprule
+符号 & 指的是什么，而不是什么\\
+\midrule
+$P$ & 单个\textbf{实心障碍物}；球不能进入其内部。\\
+$B(P)$ & 整个无限森林里的可活动区域，包含反射边界。\\
+$D$ & 单位方格挖去障碍物内部后留下的\textbf{平面块}。\\
+$Q$ & 将 $D$ 的外正方形对边识别后得到的\textbf{带一条边界的环面}。此时障碍物边仍是墙。\\
+$\sigma=(\sigma_x,\sigma_y)$ & 两个取值为 $\pm1$ 的副本标签：分别记横、竖坐标是否作过镜像。\\
+$D_\sigma,Q_\sigma$ & 分别是 $D,Q$ 的带标签副本。$++,-+,+-,--$ 共四种，不是四个不同的发射方向参数。\\
+$p=(x,y),\ q$ & $p$ 通常表示物理位置；$q$ 在覆盖部分表示其格子内代表。正文每次使用均说明所在空间。\\
+$v_j,e_j$ & 第 $j$ 个物理顶点、第 $j$ 条边；四份中的同编号表示原来的同一个顶点或边。\\
+$\alpha_j,\beta_j$ & $\alpha_j$ 是障碍物\emph{内}角；$\beta_j=2\pi-\alpha_j$ 是球能活动的\emph{外}侧角。\\
+$n,c,r,g$ & 边数、凸角数、凹角数、紧展开曲面的亏格；全是整数。$g$ 不等于副本数。\\
+$X(P),\omega$ & 最终紧曲面及其全纯一形式。$\omega$ 记录局部直线坐标的微分，不是一条轨道。\\
+$\theta,t$ & 初始方向角与单位速模拟时间；改变 $\theta$ 是换\emph{流}，不是换曲面的拓扑类型。\\
+$\Z^2$ & 整数对组成的格子平移群。整数位移不是副本符号。\\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\vspace{4mm}
+\begin{focusbox}
+\textbf{阅读顺序：}先区分障碍物 $P$ 和自由区域 $D$：$\partial P\subset D$，但 $\Int(P)\cap D=\varnothing$；再看 $D\to Q$（仅外方格周期边）；随后做四份 $Q_\sigma$ 并粘掉障碍物边，得到 $X(P)$。切勿把 $P,D,Q,X$ 当成同一张图的四种随意名称。
+\end{focusbox}
+
+\newsec{设置、记号与主结论}
+令 $P$ 是闭的简单多边形区域，即由一条简单闭多边形曲线围成的区域及其边界。作如下假设：
+\begin{focusbox}
+$P\subset(-\tfrac12,\tfrac12)^2$；每条边平行于坐标轴；相邻边不共线；$P$ 无自交、内部无孔且面积为正。
+\end{focusbox}
+沿边界逆时针编号顶点 $v_1,\ldots,v_n$，下标按模 $n$ 理解。凸角数记为 $c$，凹角数记为 $r$，所以 $n=c+r$。障碍物的内角 $\alpha_j$ 为 $\pi/2$ 或 $3\pi/2$。\textbf{billiard 在障碍物外面运动}，因此自由区域在同一顶点处的角为
+\begin{equation}\label{eq:beta}
+\beta_j=2\pi-\alpha_j=
+\begin{cases}3\pi/2,&v_j\text{ 为凸角},\\ \pi/2,&v_j\text{ 为凹角}.\end{cases}
+\end{equation}
+定义包含反射边界的物理区域及一个基本块：
+\[
+B(P)=\R^2\setminus\bigcup_{m\in\Z^2}\Int(P+m),\qquad
+D=[-\tfrac12,\tfrac12]^2\setminus\Int P.
+\]
+角点处不规定 billiard 反射。$B(P)$ 的整数平移商记为 $Q$；它拓扑上是去掉一个开圆盘的环面，具有一条多边形边界。
+
+\begin{theorem}[四副本构造的主结论]\label{thm:main}
+在以上假设下，按第 2 节的边识别，从四份 $Q$ 得到连通、闭、可定向的曲面 $X(P)$，并得到其上一个非零全纯一形式 $\omega$。它满足
+\[
+\boxed{\ (X(P),\omega)\in\HH(\underbrace{2,\ldots,2}_{c\text{ 项}}),
+\quad g=c+1=3+\frac n2,\quad \Area(X)=4(1-\Area(P)).\ }
+\]
+每个障碍物凸角对应一个圆锥角 $6\pi$ 的二阶零点；每个凹角对应一个圆锥角 $2\pi$ 的正则点。整个无限森林的同样展开得到连通曲面 $X_\infty(P)$，且
+\[
+X_\infty(P)\longrightarrow X(P)
+\]
+是 deck 群为 $\Z^2$ 的正则、无分歧覆盖。在避免所有原角点的区间上，反射轨道与展开曲面上的单位速直线流相对应。
+\end{theorem}
+这个定理将在后续各节逐项证明；其中 $\HH$ 的定义在第 5 节给出。
+
+\newsec{四个副本与完整的边识别}
+\subsection{先取周期商，再处理真正的反射墙}
+在 $D$ 的外正方形边界上识别
+\[
+(-\tfrac12,y)\sim(\tfrac12,y),\qquad (x,-\tfrac12)\sim(x,\tfrac12).
+\]
+这是周期接缝，\textbf{不翻转速度}。得到的 $Q$ 是环面 $\T^2=\R^2/\Z^2$ 去掉 $\Int P$。我们有意保留内边界 $\partial P$：反射就在这里发生。
+
+定义反射及符号集
+\[
+R_x=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad
+R_y=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+G=\{(\sigma_x,\sigma_y):\sigma_x,\sigma_y\in\{1,-1\}\}.
+\]
+$R_x^2=R_y^2=I$ 且 $R_xR_y=R_yR_x$，因此它们生成恰有四个元素的群。取四个\emph{带标签}副本 $Q_\sigma$。记 $r_x\sigma=(-\sigma_x,\sigma_y)$，$r_y\sigma=(\sigma_x,-\sigma_y)$。
+
+\begin{definition}[商空间 $X(P)$]\label{def:quotient}
+从 $\bigsqcup_{\sigma\in G}D_\sigma$ 出发，施加以下等价关系，并取它们生成的等价闭包：
+\begin{align}
+(-\tfrac12,y;\sigma)&\sim(\tfrac12,y;\sigma),&
+(x,-\tfrac12;\sigma)&\sim(x,\tfrac12;\sigma),\label{eq:outer}\\
+(p;\sigma)&\sim(p;r_x\sigma)&& (p\text{ 在障碍物竖边上}),\label{eq:innerV}\\
+(p;\sigma)&\sim(p;r_y\sigma)&& (p\text{ 在障碍物横边上}).\label{eq:innerH}
+\end{align}
+边上的识别包含端点。所得空间记作 $X(P)$。
+\end{definition}
+这里的 $p$ 是\textbf{相同的物理边界点}。不能把一条竖边随意粘到另一条竖边，也不能省略标签。一个顶点同时落在一条横边和一条竖边上，所以该顶点的四份最终都被识别；不同物理顶点不因此合并。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=16mm and 31mm]
+\node[draw=jade,rounded corners,minimum width=20mm] (a) {$Q_{++}$};
+\node[draw=blue,rounded corners,right=of a,minimum width=20mm] (b) {$Q_{-+}$};
+\node[draw=gold,rounded corners,below=of a,minimum width=20mm] (c) {$Q_{+-}$};
+\node[draw=rust,rounded corners,right=of c,minimum width=20mm] (d) {$Q_{--}$};
+\draw[<->,blue,thick] (a)--node[above]{竖边：$r_x$}(b);
+\draw[<->,blue,thick] (c)--node[below]{竖边：$r_x$}(d);
+\draw[<->,gold,thick] (a)--node[left]{横边：$r_y$}(c);
+\draw[<->,gold,thick] (b)--node[right]{横边：$r_y$}(d);
+\end{tikzpicture}
+\end{center}
+这张图是\emph{副本之间的边识别图}，不是四张曲面在空间中的位置。
+
+\newsec{镜像坐标为什么使粘合成为平移}
+\subsection{每张副本的定向由坐标决定}
+在 $D_\sigma$ 内取复坐标
+\begin{equation}\label{eq:chart}
+z_\sigma(x,y)=\sigma_x x+i\sigma_y y.
+\end{equation}
+所以 L 形在四份坐标图中必须显示为相应的镜像。若 $\sigma_x\sigma_y=-1$，此坐标相对于\emph{物理纸面}反向；但我们给该副本取的曲面定向就是 $z_\sigma$ 所诱导的定向，不能强行要求四张物理纸面同向。
+
+\begin{lemma}[接缝的平移公式]\label{lem:translations}
+若障碍物竖边在 $x=a$，从 $\sigma$ 跨到 $r_x\sigma$ 时，对应边上的坐标满足
+\[
+z_{r_x\sigma}=z_\sigma-2\sigma_x a.
+\]
+若横边在 $y=b$，则
+\[
+z_{r_y\sigma}=z_\sigma-2i\sigma_y b.
+\]
+外正方形左边到右边、下边到上边的对应坐标差分别为 $\sigma_x$ 和 $i\sigma_y$。
+\end{lemma}
+\begin{proof}
+例如竖边上的两点有相同物理坐标 $(a,y)$，故
+$z_{r_x\sigma}=-\sigma_x a+i\sigma_y y=z_\sigma-2\sigma_x a$。
+其他情形逐项代入即可。\emph{这些等式说的是相互识别的边上点，并非把邻域中的同一物理点错误地识别。}
+为构造跨缝图，在第二块上给坐标加回该常数；两块的半邻域恰处于同一条直线的两侧，于是拼成一个平面邻域。
+\end{proof}
+
+\begin{definition}[平移结构]
+曲面 $X$ 去掉有限集合 $\Sigma$ 后，若有到 $\C$ 的坐标图，其任意非空重叠的坐标变换均为 $z\mapsto z+c$，就称为平移结构。若被去掉的点补回后具有 $2\pi m$ 型有限圆锥角，其中 $m$ 为正整数，就得到紧平移曲面。其平坦长度元由各图中的 $|dz|$ 给出。
+\end{definition}
+
+引理证明了，在顶点之外，定义 \ref{def:quotient} 确实给出了平移结构。特别地，它\textbf{不只是一个拓扑商}。各接缝既保持定向，也保持局部欧氏度量与方向。
+
+\begin{focusbox}
+\textbf{反射发生在哪里？}\quad 反射用于\emph{选取每张副本的坐标}。选好之后，最终曲面的过渡映射只有平移。不能把“边靠反射粘合”当成平移曲面的定义。
+\end{focusbox}
+\source{标准平移结构与全纯一形式的对应见 \cite[\S3.2]{Zorich}；本页的接缝公式直接由 \eqref{eq:chart} 计算。}
+
+\newsec{商空间在顶点附近是什么}
+\begin{proposition}[闭曲面性质]\label{prop:surface}
+$X(P)$ 是紧、连通、无边界的可定向拓扑曲面。每个障碍物物理顶点的四份组成恰好一个顶点等价类。
+\end{proposition}
+\begin{proof}
+$D_\sigma$ 紧，四份的有限商仍紧。边识别是有限多条闭边之间的线性同胚，可在各块作兼容有限剖分后视为有限多面形复形；也可直接核查：等价关系由对角线、有限条闭边识别的图像，以及有限多个顶点类中的点对组成，因而是闭关系；紧 Hausdorff 空间按闭等价关系取商仍是 Hausdorff 的。
+
+内部点有圆盘邻域。边内点的两个半圆盘邻域按引理 \ref{lem:translations} 拼成圆盘。外正方形的四个角在各自副本内合成一个点，总角 $4(\pi/2)=2\pi$；因为 $P$ 严格位于方格内部，不会再与障碍物顶点识别。
+
+在一个障碍物顶点 $v_j$，相邻边一横一竖。其四个标签按
+\[
+\sigma,\quad r_x\sigma,\quad r_yr_x\sigma,\quad r_y\sigma
+\]
+循环排列。边的识别把四个角区的径向边依次成对连接，link 是一个圆而非若干圆。该邻域是四个 $\beta_j$ 角区拼成的欧氏锥，锥顶的拓扑邻域仍是圆盘。不同 $v_j$ 的物理位置不同，识别不把它们互相合并。
+
+每张 $Q_\sigma$ 连通；副本识别图是上一节的连通四边形，所以总空间连通。所有边均已配对，故无边界。平移图给出一致定向；绕锥顶一周仍保持定向，定向可以延拓到全部曲面。
+\end{proof}
+
+\begin{corollary}[圆锥角]\label{cor:cone}
+$X(P)$ 在凸角像处的总角是 $6\pi$，在凹角像处是 $2\pi$。除此以外所有点的角也都是 $2\pi$。
+\end{corollary}
+\begin{proof}
+四个自由角区的总角为 $4\beta_j$。把 \eqref{eq:beta} 代入即可。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \row in {0,1,2}{\foreach \col in {0,1,2,3}{
+\draw[fill=rust!15,draw=rust!40] (\col*.85,-\row*.5) rectangle +(.75,.37);
+\node[font=\small] at (\col*.85+.375,-\row*.5+.18){$\pi/2$};}}
+\node[anchor=west] at (3.9,-.32){凸角：$4\times\frac{3\pi}{2}=6\pi$};
+\node[anchor=west,font=\small] at (3.9,-.88){每行记 $2\pi$；不是平面等距图。};
+\end{tikzpicture}
+\end{center}
+
+\newsec{锥顶补回：严格得到黎曼曲面与一形式}
+\begin{lemma}[圆锥的复坐标]\label{lem:conecomplex}
+令一个平移结构的锥顶具有总角 $2\pi m$，$m\in\Z_{>0}$。取锥坐标
+\[
+(\rho,\phi),\qquad 0\leq\rho<\ep,\quad \phi\in\R/(2\pi m\Z).
+\]
+则
+\[
+w=\rho^{1/m}e^{i\phi/m}
+\]
+是锥顶邻域到普通圆盘的拓扑坐标，并使平移图中的一形式延拓为
+\[
+\omega=mw^{m-1}\,dw.
+\]
+\end{lemma}
+\begin{proof}
+对 $\phi$ 加 $2\pi m$，$w$ 不变；这个映射在非顶点处一一对应，并在 $\rho=0$ 连续补为 $w=0$。反函数由 $\rho=|w|^m$ 和 $\phi=m\arg w$ 给出，所以它是圆盘同胚。
+
+各平移图中的 $z-z(v)$ 在径向接缝处相容：接缝给 $z$ 和锥顶坐标同时加同一个常数。以合适的初始角选取 $\phi$，所得到的局部展开函数为
+\[
+F=\rho e^{i\phi}=w^m.
+\]
+在任何不跨越截线的小角区，$w$ 是 $F$ 的一个全纯 $m$ 次根分支，且在 $w\ne0$ 处导数非零。因此 $w$ 与已有平移坐标的过渡函数是全纯的。$dF=mw^{m-1}dw$ 在 $w=0$ 全纯延拓，并在这里恰有 $m-1$ 阶零点。
+\end{proof}
+
+\begin{proposition}
+$X(P)$ 有自然的紧黎曼曲面结构。各平移图上的 $dz_\sigma$ 粘合成非零全纯一形式 $\omega$。若 $\Sigma$ 是障碍物凸角的像、$M$ 是凹角的像，则
+\[
+\operatorname{Zeros}(\omega)=\Sigma,\qquad
+\ord_q(\omega)=2\ (q\in\Sigma),\qquad |\Sigma|=c,\quad |M|=r.
+\]
+$M$ 中的点是\emph{正则标记点}，而不是零点。
+\end{proposition}
+\begin{proof}
+平移的导数恒为 $1$，所以 $dz$ 在普通图与跨边图上相容。根据推论 \ref{cor:cone} 与引理 \ref{lem:conecomplex}，在凸角处取 $m=3$，在凹角和外角像处取 $m=1$。这样复结构和一形式都在全部顶点补回，且没有其他零点。
+\end{proof}
+
+\begin{definition}[记号 $\HH(k_1,\ldots,k_s)$]
+它表示紧黎曼曲面与非零全纯一形式之对 $(X,\omega)$ 的同构类，其中一形式的零点阶数\emph{恰为} $k_1,\ldots,k_s$。同构 $f:X\to X'$ 须满足 $f^*\omega'=\omega$。本文不作面积归一化；正则标记点 $M$ 不写入这个阶数列表。
+\end{definition}
+\begin{corollary}[面积]
+$\Area(X(P))=4(1-\Area(P))$。
+\end{corollary}
+\begin{proof}
+各副本的镜像坐标保持面积；每份 $D$ 的面积为 $1-\Area(P)$。商映射仅识别边界这一零面积集合，不识别内部开集，故面积相加即得。
+\end{proof}
+因此 $\HH(2^c)$ 是 $\HH(2,\ldots,2)$ 的缩写，\textbf{不是}一个 $2^c$ 阶零点。
+
+\newsec{计算 genus：两种独立的证明}
+\subsection{直接数 Euler 特征数}
+\begin{lemma}
+简单直角多边形满足 $c-r=4$；因而 $n=2c-4$ 为偶数。
+\end{lemma}
+\begin{proof}
+将简单多边形剖分为三角形得到内角和 $(n-2)\pi$。所以
+$c\pi/2+3r\pi/2=(c+r-2)\pi$，整理得到 $c-r=4$。
+\end{proof}
+\begin{proposition}\label{prop:euler}
+$\chi(X(P))=-4-n=-2c$，从而 $g=c+1=3+n/2$。
+\end{proposition}
+\begin{proof}
+环面有 $\chi=1-2+1=0$。给带一条边界的 $Q$ 填回一个圆盘相当于附加一个 2-cell，故 $\chi(Q)=-1$。四张未粘的 $Q_\sigma$ 总 Euler 特征数为 $-4$。
+
+在四张块上取相容 CW 分解，使每个物理障碍物顶点、每条障碍物边分别为边界上的 0-cell、1-cell。每个物理顶点的四份识别为一份：$\Delta V=-3n$。每条边的四份两两配对为两份：$\Delta E=-2n$。二维开胞腔没有互相识别，故 $\Delta F=0$。于是
+\[
+\chi(X)=-4+\Delta V-\Delta E+\Delta F=-4-n=-2c.
+\]
+由闭、连通、可定向曲面的公式 $\chi=2-2g$，得到结论。
+\end{proof}
+
+\subsection{角亏的检验，不借用一形式除子的次数公式}
+\begin{lemma}[离散 Gauss--Bonnet]
+对一个欧氏三角形粘成的闭曲面，设顶点总角为 $A_v$，则
+\[
+\sum_v(2\pi-A_v)=2\pi\chi(X).
+\]
+\end{lemma}
+\begin{proof}
+每个三角形的三个角和为 $\pi$，故 $\sum_v A_v=\pi F$。闭三角剖分中 $3F=2E$，因此
+$\sum_v(2\pi-A_v)=2\pi V-\pi F=2\pi(V-E+F)$。
+\end{proof}
+本曲面可用相容的欧氏三角剖分细分；新引入的普通顶点角亏为零。只有 $c$ 个 $6\pi$ 顶点各贡献 $-4\pi$，故 $2\pi\chi=-4\pi c$。这再次得到 $g=c+1$；同时直接检验了
+\[
+\sum_{q\in\Sigma}\ord_q\omega=2c=2g-2.
+\]
+
+\newsec{三个游戏障碍物，逐个核算}
+游戏把顶点按逆时针顺序存储；以下坐标给出\textbf{实际使用的障碍物}，周期格长为 $1$。所有点都在 $(-1/2,1/2)^2$ 内，所列边均轴对齐。
+
+\subsection{矩形}
+\[
+(-.19,-.25),\ (.19,-.25),\ (.19,.25),\ (-.19,.25).
+\]
+四个角全为凸角：$c=4,r=0,n=4$。所以
+\[
+\chi=-8,\qquad g=5,\qquad (X,\omega)\in\HH(2,2,2,2).
+\]
+障碍物面积 $.38\times .50=.19$，展开曲面面积 $4(1-.19)=3.24$。
+
+\subsection{L 形障碍物的外部}
+\[
+\begin{gathered}
+(-.27,-.28),\ (.27,-.28),\ (.27,-.08),\\
+(-.07,-.08),\ (-.07,.28),\ (-.27,.28).
+\end{gathered}
+\]
+第四个顶点 $(-.07,-.08)$ 是凹角；其余五个是凸角。因此
+\[
+c=5,\ r=1,\ n=6,\quad \chi=-10,\quad g=6,\quad (X,\omega)\in\HH(2^5).
+\]
+凹角的四份共形成\textbf{一个正则点}。障碍物面积 $.18$，故 $\Area(X)=3.28$。
+
+\subsection{十字形}
+\[
+\begin{gathered}
+(-.10,-.31),\ (.10,-.31),\ (.10,-.10),\ (.31,-.10),\\
+(.31,.10),\ (.10,.10),\ (.10,.31),\ (-.10,.31),\\
+(-.10,.10),\ (-.31,.10),\ (-.31,-.10),\ (-.10,-.10).
+\end{gathered}
+\]
+八个凸角，四个凹角，所以
+\[
+c=8,\ r=4,\ n=12,\quad \chi=-16,\quad g=9,\quad (X,\omega)\in\HH(2^8).
+\]
+面积 $.2\times .62+.62\times .2-.2^2=.208$，故 $\Area(X)=3.168$。
+
+\begin{focusbox}
+这三个例子反射副本数相同，genus 却不同。\textbf{角度 $\theta$ 决定曲面上的流，不决定曲面的 genus。}这里的 L 形障碍物外部也不是通常把 L 形\emph{内部}粘成的 genus-2 平移曲面。
+\end{focusbox}
+\source{矩形情形对应 \cite[Lemma 1]{DHL}；Pardo \cite[\S2.4]{Pardo} 的对称障碍物公式与十字形计算相符。L 形无需满足其对称性假设：本篇已独立证明它的拓扑结论。}
+
+\newsec{反射轨道与定向直线流}
+\subsection{先把物理相空间说清楚}
+给定 $\theta\in\R/(2\pi\Z)$，置 $v_\theta=(\cos\theta,\sin\theta)$。在未碰墙时，粒子单位速运动；在竖边或横边上作镜面反射
+\[
+v\longmapsto R_xv,\qquad v\longmapsto R_yv.
+\]
+允许的速度属于 $\{S_\sigma v_\theta:\sigma\in G\}$，其中 $S_\sigma=\operatorname{diag}(\sigma_x,\sigma_y)$。在物理相空间的碰撞截面上，将入射状态与同一点处的反射出射状态连接起来。
+
+\begin{definition}[方向流与叶]
+在 $X\setminus\Sigma$ 的每个平移图中，解方程 $dz/dt=e^{i\theta}$。它定义单位速方向流 $\varphi_t^\theta$，其极大轨道称为有向叶。无向叶的方向由 $\theta\bmod\pi$ 决定。在局部原始函数 $z=\int\omega$ 中，叶满足
+\[
+\Im(e^{-i\theta}z)=\text{常数},\quad\text{等价地 }\ker\Im(e^{-i\theta}\omega).
+\]
+不能把 $\Im(e^{-i\theta}\omega)$ 本身写成“等于某常数”的坐标函数：它是一形式。
+\end{definition}
+
+\begin{theorem}[逐轨道展开]\label{thm:flow}
+给定一条避免所有障碍物顶点的 billiard 轨道，在初始速度为 $v_\theta$ 时取初始标签 $++$；每次撞竖边翻转 $\sigma_x$，撞横边翻转 $\sigma_y$。把带标签的位置投影到 $X_\infty(P)$，得到连续的单位速方向为 $\theta$ 的直线流轨道。再投影到 $X(P)$，结论仍成立。反之，避免所有角点像的方向流按标签折回，给出物理反射轨道。
+\end{theorem}
+\begin{proof}
+在标签为 $\sigma$ 的一段中，物理速度为 $S_\sigma v_\theta$，所以
+\[
+\frac{d}{dt}(\sigma_x x+i\sigma_y y)=\sigma_x^2\cos\theta+i\sigma_y^2\sin\theta=e^{i\theta}.
+\]
+碰撞处的两个位置按 \eqref{eq:innerV} 或 \eqref{eq:innerH} 识别，因此曲面轨道连续；引理 \ref{lem:translations} 说明跨缝坐标中的方向也连续。逆向折回则恢复被翻转的一个速度分量。
+\end{proof}
+若 $\sin\theta\cos\theta\ne0$，四个速度互异，物理速度唯一确定副本标签，以上是通常意义的共轭（限于避角点的轨道）。轴向方向的某些符号给出同一速度，必须保留标签才能一一对应；去掉标签后只能说是轨道投影，而非四态相空间的双射。
+
+\newsec{为什么凹角正则，物理轨道仍要停}
+\begin{proposition}[两个不同的定义域]
+记 $K=\Sigma\cup M$ 为所有障碍物角点在 $X$ 中的像。方向流在正则标记点 $M$ 处可以按普通直线唯一延拓；但标准物理 billiard 在相应多边形角点处没有预先定义的镜面反射。因此定理 \ref{thm:flow} 的无歧义物理对应应限制在避开 $K$ 的轨道上，而非仅仅避开 $\Sigma$。
+\end{proposition}
+\begin{proof}
+在 $M$ 处，引理 \ref{lem:conecomplex} 给出普通坐标 $w$ 且 $\omega=dw$，故微分方程就是 $\dot w=e^{i\theta}$，唯一延拓。在物理角点处，两条边法线不同，没有唯一的“碰到哪条光滑边”可用于镜面反射规则。允许曲面流穿过 $M$ 再折回，等于\emph{额外选择}一种角点延拓约定，而不是原规则的自动结论。
+\end{proof}
+
+对凸角像 $q\in\Sigma$，局部 $\omega=3w^2dw$。沿固定有向方向，有三个出射分支和三个入射分支：因为在 $6\pi$ 的总角内，同一方向的出射射线出现三次。这不是正则点上的常微分方程延拓。一个撞到零点的平坦测地线不按标准定义继续作为唯一的 billiard 轨道。
+
+\subsection{鞍连接与圆柱，严格区分}
+\begin{definition}
+\emph{鞍连接}是平移曲面上有限长度的直线测地段，两个端点在 $\Sigma$（允许相同），内部不含 $\Sigma$。\emph{平坦圆柱}是等距嵌入的 $(\R/L\Z)\times(0,h)$，度量为 $dx^2+dy^2$，其中 $L,h>0$；水平线是其闭测地线。
+\end{definition}
+只在一个正则标记点 $M$ 处结束的轨道段，\textbf{不是}通常意义下以零点为端点的鞍连接。游戏中“接近角点”也不等于已经找到了鞍连接：一方面端点可能是正则点，另一方面数值接近不等于精确命中。
+
+\begin{focusbox}
+\textbf{游戏的停止规则。}\quad 当前引擎在距障碍物角点足够近的碰撞事件处停止，不人为决定先翻哪个速度分量。这个数值安全阈值是实现约定，不是曲面定理，也不证明轨道恰好命中了角点。
+\end{focusbox}
+
+\newsec{一条轨道的连续展开与全局曲面的区别}
+\subsection{沿碰撞历史累积仿射展开}
+在物理平面中用 $p(t)=(x(t),y(t))$ 表示轨道。设当前符号矩阵为 $S_t$，另存一个平移偏移 $b_t\in\R^2$，使
+\[
+U(t)=S_t p(t)+b_t.
+\]
+初始 $S_0=I,b_0=0$。在自由飞行中保持 $S_t,b_t$ 不变。在物理竖墙 $x=a$ 处碰撞时更新
+\begin{equation}\label{eq:developV}
+S^+=S^-R_x,\qquad b^+=b^-+\vv{2\sigma_x^-a}{0}.
+\end{equation}
+在横墙 $y=b$ 处更新
+\begin{equation}\label{eq:developH}
+S^+=S^-R_y,\qquad b^+=b^-+\vv{0}{2\sigma_y^-b}.
+\end{equation}
+$a,b$ 在这里是\textbf{当前物理墙的位置}，包含整数格子坐标，不是只取模一后的边坐标。
+
+\begin{proposition}[展开不变量]\label{prop:develop}
+在所有避角点的时间上，以上规则满足
+\[
+\boxed{\ U(t)=p(0)+t\,v_\theta.\ }
+\]
+\end{proposition}
+\begin{proof}
+自由飞行中 $\dot U=S_t\dot p=S_t^2v_\theta=v_\theta$。竖墙事件的更新给
+\[
+S^+p+b^+=S^-R_xp+b^-+2\sigma_x^-a\,e_x=S^-p+b^-,
+\]
+因为事件位置满足 $x=a$。所以 $U$ 不跳；横墙同理。连续拼接所有飞行段，积分即得公式。
+\end{proof}
+
+\subsection{不能把这条直线当成整个曲面的嵌入}
+$U$ 依赖\emph{沿该条轨道累积的接缝历史}。仅凭紧曲面上的当前点，通常不能唯一恢复这个 $b_t$。平移曲面虽有全局一致的方向，却一般没有单个全局注入坐标 $X\to\C$。
+
+在游戏中，Unfold 页面展示的就是这个沿轨道的 developing 描述；Surface 的图册展示的是 $X(P)$ 的局部坐标和边识别。两者相关，但不是把屏幕上的直线取模后随意连接就能互相替代。严格三维轨迹需要另给一个在所有接缝上相容的映射（第 14 节）。
+
+\newsec{整个森林的展开与整数覆盖}
+\begin{definition}[无限展开]
+取四份 $B(P)_\sigma$；在每一份的每个障碍物 $P+m$ 的竖边、横边上，按 \eqref{eq:innerV}--\eqref{eq:innerH} 识别相同物理点的相应标签。\textbf{不施加外方格对边识别。}所得平移曲面记为 $X_\infty(P)$。
+\end{definition}
+其平移结构与顶点局部证明与紧曲面完全相同。它连通：$B(P)$ 连通，每个障碍物的横、竖边又使四份相连。$B(P)$ 连通可直接看到：障碍物均严格置于方格内部，自由区域连到方格边界的走廊，所有方格的走廊彼此连通。
+
+\begin{theorem}[正则 $\Z^2$-覆盖]\label{thm:cover}
+整数平移给出 $X_\infty(P)$ 上的作用
+\[
+T_m[p;\sigma]=[p+m;\sigma],\qquad m\in\Z^2.
+\]
+这个作用自由、真不连续，并在平移图中导数恒为恒等。其商自然同构于 $X(P)$，投影
+\[
+\pi:X_\infty(P)\to X(P)
+\]
+是连通正则覆盖，deck 群恰为 $\{T_m:m\in\Z^2\}\simeq\Z^2$。锥顶也不发生覆盖分歧。
+\end{theorem}
+\begin{proof}
+物理平移把 $P+n$ 送到 $P+n+m$，保持边的横竖类型，并与标签翻转交换，故作用良定义。定义中的边识别只改变标签、从不改变物理位置；若 $T_m$ 固定一个点，必有 $p+m=p$，于是 $m=0$。
+
+选取一个很小的内点、接缝点或角点邻域，其所有非零整数平移都不与它相交。前述局部圆盘/圆锥模型使这样的选择在所有点处都成立。投影在这些邻域上是同胚，且不同平移给出不交的等价邻域，故是覆盖，角点处也不分歧。平移图中坐标差为局部常数 $\sigma_xm_x+i\sigma_ym_y$，所以导数为恒等。
+
+取商后每个物理格子都变成同一个 $D$，恰新增 \eqref{eq:outer}；其余识别不变，所以商是 $X(P)$。每一纤维由 $T_m$ 单轨道构成，故覆盖正则。任何 deck 变换先在一个基点的纤维中等于某个 $T_m$；两个覆盖变换若在一点相等，则由路径提升唯一性在连通总空间上处处相等。因此没有其他 deck 变换。
+\end{proof}
+\source{经典矩形的这一覆盖见 \cite[\S3.2]{DHL}。此处论证同时适用于上述非对称 L 形，不依赖额外对称商。}
+
+\newsec{deck 位移、闭路与 cocycle}
+\subsection{物理位移与整数位移只差有界项}
+在不位于周期切口的时刻，将物理位置写成
+\[
+p(t)=n(t)+q(t),\qquad n(t)\in\Z^2,\quad q(t)\in[-\tfrac12,\tfrac12)^2.
+\]
+切口上的值可用半开方格约定选择。定义
+\[
+\kappa(t)=n(t)-n(0).
+\]
+则有\textbf{精确等式}及其估计
+\begin{equation}\label{eq:displacement}
+p(t)-p(0)=\kappa(t)+q(t)-q(0),\qquad
+\|p(t)-p(0)-\kappa(t)\|\leq\sqrt2.
+\end{equation}
+
+固定一套基本块代表元，相同紧曲面初始点的两份提升仅差整数平移，因此 $\kappa(t,x)$ 不依赖所选初始提升。轨道合法时，由时间拼接有 cocycle 恒等式
+\[
+\kappa(t+s,x)=\kappa(t,x)+\kappa(s,\varphi_t^\theta x).
+\]
+这里 \emph{cocycle} 就是满足这条加法法则、取值于 $\Z^2$ 的位移记录。改变代表元会改变具体坐标表达，但不改变覆盖或闭路的平移量。
+
+\subsection{闭路的 monodromy}
+\begin{proposition}\label{prop:monodromy}
+给定基点 $x\in X$ 与一个提升 $\widetilde x$，闭路 $\gamma$ 从 $\widetilde x$ 提升后的终点唯一写成 $T_{m(\gamma)}\widetilde x$。它定义满同态
+\[
+m:\pi_1(X,x)\longrightarrow\Z^2.
+\]
+其值只取决于 $\gamma$ 的整系数同调类。因此紧曲面上的闭路提升后闭合，当且仅当 $m(\gamma)=0$。
+\end{proposition}
+\begin{proof}
+终点落在同一纤维且作用自由，所以整数 $m$ 唯一。覆盖的同伦提升性质说明端点只取决于带基点同伦类；相接两闭路时，第二段的提升是原第二段提升的 $T_m$ 平移，所以终点平移量相加。由于 $X_\infty$ 连通，存在从 $\widetilde x$ 到每个 $T_n\widetilde x$ 的路径，其投影是闭路，故同态满射。目标群交换，所以它消灭交换子子群，经过 $H_1(X;\Z)$ 因子化。最后一句直接由自由作用得出。
+\end{proof}
+以 cohomology 语言说，这正是覆盖所对应的一个 $\Z^2$-值一上同调类。\textbf{一条流线的长时间偏移由这个额外整数数据记录，不是由在 3D 图里数洞得到。}
+
+\newsec{可手算的闭轨道：紧曲面闭合，森林中逃逸}
+取三个游戏障碍物之一。它们所有顶点的 $y$ 坐标都小于 $.37$，所以水平线 $y=.37$ 完全避开障碍物。取游戏起点
+\[
+p_0=(.41,.37),\qquad \theta=0.
+\]
+物理轨道精确为
+\[
+p(t)=(.41+t,.37),\qquad t\geq0;
+\]
+它永不碰撞，也永不回到原物理位置。
+
+\begin{proposition}
+这条轨道在紧曲面 $X(P)$ 上具有最小周期 $1$，但在 $X_\infty(P)$ 和原森林中都不闭合。它的基本闭路满足 $m(\gamma)=(1,0)$。
+\end{proposition}
+\begin{proof}
+轨道一直在同一副本 $++$；走过长度 $1$ 后物理位置相差 $(1,0)$，局部方格坐标和标签均回到初值，所以在紧商中闭合。在没有碰撞的这一行上，唯一识别来自整数平移；长度 $0<t<1$ 时没有非零整数水平位移，因此最小周期为 $1$。同理，在未取周期商的 $X_\infty$ 上，终点是 $T_{(1,0)}\widetilde p_0$，不等于初点。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=2cm,>=Latex]
+\foreach \i in {0,1,2}{
+\draw[gray!55] (\i-.5,-.5) rectangle (\i+.5,.5);
+\draw[fill=jade!20,draw=jade] (\i-.19,-.25) rectangle (\i+.19,.25);}
+\draw[->,rust,thick] (-.35,.37)--(2.42,.37);
+\fill[rust] (.41,.37) circle(1.4pt);\fill[rust] (1.41,.37) circle(1.4pt);
+\node[below,font=\small] at (.41,.37){$\widetilde p_0$};
+\node[above,font=\small] at (1.41,.37){$T_{(1,0)}\widetilde p_0$};
+\node[font=\small] at (1,-.72){两个端点在紧商中相同，在覆盖空间中不同。};
+\end{tikzpicture}
+\end{center}
+
+\subsection{它在紧曲面上还属于一个圆柱}
+令 $y_{\max}=\max\{y:(x,y)\in P\}$。在每一固定副本中，区域
+\[
+(\R/\Z)\times(y_{\max},\tfrac12)
+\]
+不含障碍物，是宽 $1$、高 $\tfrac12-y_{\max}$ 的水平平坦圆柱。这里未声称它是\emph{极大}圆柱；它已足够证明闭叶不仅存在一条。
+
+这个例子也说明：\textbf{碰撞词甚至可以同为空词，却不能判断物理闭合；有理方向与原森林周期轨道也不能直接等同。}要判断覆盖中的闭合，必须检查 deck 位移。
+
+\newsec{对应到程序：哪些数据必须保持相容}
+\subsection{由真实顶点计算角点，而非只改标签}
+对逆时针顶点 $v_j$，设
+\[
+u_j=v_j-v_{j-1},\qquad w_j=v_{j+1}-v_j,\qquad
+D_j=\det(u_j,w_j).
+\]
+在本文假设下 $D_j\ne0$，且 $D_j>0$ 为凸角、$D_j<0$ 为凹角。若输入顺时针，应将符号乘以有向面积的符号。构造页正是这样从障碍物顶点得到 $c,r,n$，再显示 $4\beta_j$、零点阶数与 $g$。
+
+\subsection{副本跳变不等于曲面轨道跳变}
+若屏幕把四张 $D_\sigma$ 分开放置，一个接缝点在两张图里会有两个屏幕位置。\emph{物理位置相同、标签改变}的合法事件，在屏幕上可以换图；不能用一条长线跨越图间空白冒充一段曲面测地线。
+
+设为可视化选取连续映射 $\Phi:X(P)\to\R^3$。若三维图确实画的是同一条叶，显示的点必须为
+\[
+\Phi\bigl(\varphi_t^\theta(x)\bigr).
+\]
+所以在任一被粘合的边上，两份局部实现必须满足
+\[
+\Phi_\sigma(p)=\Phi_{r_x\sigma}(p)\quad\text{或}\quad
+\Phi_\sigma(p)=\Phi_{r_y\sigma}(p).
+\]
+只让红点按时间沿固定椭圆移动，即便很光滑，也\textbf{没有}实现这个对应。
+
+对分片线性三角网格，边上的映射由公共端点线性插值得到；公共边必须真正共用一致的顶点坐标。轨道还需要在穿过网格三角边时分段映射。这样的 $\Phi$ 可以连续，但未必是全局单射，也未必保持欧氏长度。
+
+\begin{focusbox}
+\textbf{本版本的边界。}\quad 0.9.0 的粘合剧场先把外方格对边靠拢，再按竖墙、横墙规则合并副本边界，最终接到与实时轨道相同的商网格。这里演示的是边识别及显示坐标的连续变化，允许显示形状弯曲、拉伸或重叠；它不是物理薄膜仿真，不是平坦度量的等距弯折，也不是经过验证的无自交嵌入。判定 $g$ 仍须使用源曲面的边识别与 Euler 特征数。
+\end{focusbox}
+\subsection{数值测试与证明}
+接缝抽样误差很小可以发现程序漏洞，但不是全局无自交证明；长时间看似均匀不是唯一遍历性证明；近返回也不是闭轨道证明。正文的构造命题与这些有限精度实验是两个层次。
+
+
+\clearpage
+\section*{给不学数学的朋友：两分钟的讲法}
+\addcontentsline{toc}{section}{给不学数学的朋友：两分钟的讲法}
+先把它当成一颗在树林里弹来弹去的小球。树林并不是随机的：每一个方格里，树的形状和位置都一样。我们想知道，小球走很久以后会去哪里，会不会回来。
+
+第一件事，是换一种看碰撞的方法。小球撞到墙，本来应该折回来。现在想象墙后面有一个镜像世界：我们不让小球掉头，而让它直直地走进镜像世界。隔着这面镜子回看，它走的还是原来的反射路线；但站在展开后的地图上看，路线已经被接直了。
+
+墙只有横着和竖着两类，因此只需要记两件事：左右有没有翻过、上下有没有翻过。两种选择乘两种选择，一共四种镜像状态。每撞一面墙，就按对应规则从一份地图走到另一份。
+
+第二件事，是利用树林的重复性。一个格子走出去以后，又是完全相同的格子；如果暂时不问你已经走到第几个格子，只记录你在格子里的哪里，就可以把方格的左右两边、上下两边接起来。这和有些游戏里从屏幕右边出去、从左边回来很像。重要的是，两边接起来之后，它们在这个新世界里就是同一个地方，不是中间还有一段看不见的飞行。
+
+把这两件事合在一起：拿四份这种会首尾相接的地图，再按镜像规则接上原来的障碍物边。所有需要反弹的边都变成通往下一份地图的接缝。于是，原来在树林里不断反弹的小球，变成了一个在曲面上一直向前走的小点。
+
+为什么会出现那么多洞？因为这些边不是随便接的。它们必须按反射规则配对；不同障碍物的拐角不同，允许的连接结构也就不同。矩形、L 形、十字形在本游戏的构造中分别给出五柄、六柄、九柄曲面。不是一棵树变成一个洞，也不是四份地图一定产生四个洞。
+
+最后别忘了我们先前暂时丢掉的东西：你到底走到了第几个格子。把这个整数对记下来，就能从小小的紧曲面恢复原来无限森林中的位置。因此，曲面上绕了一圈回到原处，可能只代表在另一个格子的同样位置出现，而不是回到了原森林的出发点。
+
+\begin{focusbox}
+\textbf{一句话：}我们没有改变小球的运动规则，只是把“遇墙反弹”改写为“穿过地图接缝”，让同一条运动在一个更容易研究的几何空间里出现。
+\end{focusbox}
+\vspace{2mm}
+\noindent\textbf{讲解时的动作。}先运行 Wind-tree，看一次反弹；打开 Unfold 对照直线；再打开「拼出曲面」里的粘合剧场，暂停在同色边接触的一刻；最后选 $\theta=0$，比较曲面上回返与森林中前行。这个顺序比先说“亏格”“全纯一形式”更直接。
+
+\noindent\textbf{比喻的限度。}这不是原树林真的卷成了一个三维物体，也不是每条平面反射轨道都变成空间里的直线。所谓“直”，指的是平移曲面自己的局部坐标；三维显示只是为了看清接缝与拓扑。
+
+\appendix
+\newsec{多个障碍物的可选扩展}
+若一个基本方格内有 $k\geq1$ 个两两不交、均严格位于方格内部的简单直角障碍物，每个障碍物无孔，令全部凸角、凹角、边的总数分别为 $C,R,N$。仍对每条边按同样的横竖规则使用四份。
+
+\begin{proposition}
+以上扩展的紧曲面满足
+\[
+(X,\omega)\in\HH(2^C),\qquad
+\chi(X)=-4k-N=-2C,\qquad
+\boxed{g=1+C=1+2k+\frac N2.}
+\]
+\end{proposition}
+\begin{proof}
+每个障碍物的局部顶点拼接与正文完全相同，故凸角产生二阶零点，凹角成为正则点。各障碍物分别满足 $c_i-r_i=4$，相加得到 $C-R=4k$ 和 $N=2C-4k$。
+
+基本周期商是去掉 $k$ 个开圆盘的环面，Euler 特征数为 $-k$；四份给 $-4k$。各障碍物顶点互不混合，边和顶点的识别使 $\Delta V=-3N,\Delta E=-2N$，故 $\chi=-4k-N=-2C$。与正文相同的连通性、闭合性、定向和复坐标证明仍适用。
+\end{proof}
+
+例如每格子两个彼此分离的矩形，$k=2,C=8,N=8$，得到 $g=9$ 和 $\HH(2^8)$。它与十字形模型可以有相同的 genus 和零点列表，却不是相同的障碍物或相同的动力系统。
+
+\subsection{不在本公式覆盖范围内的改动}
+若障碍物接触方格边界、障碍物相互接触、边长退化为零、边不轴对齐，或者障碍物本身有孔，必须重新核查拓扑与反射群。一般有理角多边形可能需要多于四份；无理角反射群则可能无限。不能只把模型名称换掉，就沿用同一 genus 和同一扩散指数。
+
+\subsection{面积与拓扑不是同一种不变量}
+在保持以上组合条件时连续改变边长，$C,R,N,k$ 不变，故 genus 与零点阶数不变；但周期、圆柱模数、具体轨道以及平坦面积可以改变。固定 genus 的三维外形无法完整编码这些度量与动力学信息。
+
+\newsec{选读：两条外部动力学定理}
+\textbf{本附录不参与正文的证明链。}这里给出与游戏有关的严格量词，证明请见所列原文。它们不是从“观察了足够长的轨道”推得，也不由本篇 genus 计算单独推出。
+
+\begin{definition}
+面积归一化后，平移曲面带有概率测度
+\[
+\mu=\frac{\frac{i}{2}\omega\wedge\overline\omega}{\Area(X)}.
+\]
+方向流的唯一遍历性指：在所有 $t\in\R$ 的轨道均有定义的正则点集合 $X_\theta^{\mathrm{reg}}$ 上，唯一不变 Borel 概率测度是归一化面积测度（限制在这个全面积集合上）。不给零点人为加上静止运动，以免引入与该定义无关的 Dirac 测度。
+\end{definition}
+
+\begin{theorem}[Kerckhoff--Masur--Smillie，外部引用]
+对每一紧平移曲面 $(X,\omega)$，对 Lebesgue 几乎处处的方向 $\theta\in[0,2\pi)$，单位速方向流唯一遍历。
+\end{theorem}
+出处为 \cite[Theorem 1 及其平移曲面情形]{KMS}。固定有限角度网格上的实验不具有“几乎处处”的保证；某个方向的例外行为也不反驳此定理。
+
+\begin{theorem}[Delecroix--Hubert--Lelièvre，外部引用]
+令 $P=[-a/2,a/2]\times[-b/2,b/2]$，$0<a,b<1$。对\textbf{每一}这样的 $(a,b)$，对 Lebesgue 几乎处处的 $\theta$，对\textbf{每个具有无限前向轨道}的物理初始点 $p$，有
+\[
+\limsup_{T\to+\infty}
+\frac{\log\|\phi_T^\theta(p)-p\|}{\log T}=\frac23.
+\]
+其中 $\phi_T^\theta(p)$ 是矩形周期 wind-tree 的物理位置；零距离时将 $\log0$ 按扩展值 $-\infty$ 理解。
+\end{theorem}
+这里使用\textbf{已发表的 2014 年版本} \cite[Theorem 1]{DHL}。它不是断言每一方向满足极限 $2/3$，不是均方位移的定义，也不是短时间 log--log 回归的斜率。正文中的水平走廊是例外方向；L 形与十字形不能直接套用这个矩形定理。
+
+\begin{focusbox}
+KMS 讨论紧曲面的方向流；$2/3$ 定理讨论非紧森林的平面位移。连接二者需要研究覆盖的整数 cocycle。唯一遍历性本身并不计算它的增长指数。
+\end{focusbox}
+
+\clearpage
+\addcontentsline{toc}{section}{参考文献与阅读定位}
+\renewcommand{\refname}{参考文献与阅读定位}
+\begin{thebibliography}{9}
+\bibitem{DHL}
+Vincent Delecroix, Pascal Hubert, Samuel Lelièvre.
+\emph{Diffusion for the periodic wind-tree model}.
+Annales scientifiques de l'École normale supérieure, série 4, \textbf{47}(6), 2014, 1085--1110.
+\href{https://www.labri.fr/perso/vdelecro/grenoble_school/refs/DelecroixHubertLelievre-2014-DiffusionForThePeriodicWindtreeModel.pdf}{作者提供的已发表版本 PDF}。
+\par\smallskip\textbf{定位：}Theorem 1 为矩形模型扩散指数的量词；\S3.1 与 Figures 2--3 给出四副本紧展开；Lemma 1 给出 $g=5$ 和 $\HH(2^4)$；\S3.2 为 $\Z^2$-覆盖。本文没有使用其 genus-2 对称商去处理非对称 L 形。
+
+\bibitem{Pardo}
+Ángel Pardo.
+\emph{Counting problem on wind-tree models}.
+arXiv:1604.05654.
+\href{https://arxiv.org/abs/1604.05654}{论文入口}；
+\href{https://arxiv.org/pdf/1604.05654}{作者预印本 PDF}。
+\par\smallskip\textbf{定位：}所检 PDF 的 \S2.4（PDF 第 13 页），Figure 5 前后；此处对左右、上下对称的直角障碍物说明 $4m$ 个凸角产生 $\HH(2^{4m})$、genus $4m+1$。其对称性前提不应被省略；本篇非对称例子的拓扑公式另有直接证明。
+
+\bibitem{Zorich}
+Anton Zorich.
+\emph{Flat surfaces}.
+In: \emph{Frontiers in Number Theory, Physics, and Geometry I}, Springer, 2006, 437--583.
+arXiv:math/0609392.
+\href{https://arxiv.org/abs/math/0609392}{作者综述}。
+\par\smallskip\textbf{定位：}\S3.2 的 Abelian differentials 与平坦曲面对应，\S3.4 的 strata；相关 billiard 与闭测地线背景也见该综述。本文锥顶的根坐标与一形式延拓均已写出证明。
+
+\bibitem{KMS}
+Steven Kerckhoff, Howard Masur, John Smillie.
+\emph{Ergodicity of billiard flows and quadratic differentials}.
+Annals of Mathematics, \textbf{124}(2), 1986, 293--311.
+DOI: \href{https://doi.org/10.2307/1971280}{10.2307/1971280}。
+\href{https://annals.math.princeton.edu/1986/124-2/p04}{期刊页面}。
+\par\smallskip\textbf{定位：}Theorem 1 的方向流唯一遍历性；正文构造不依赖此深定理。另有完整证明讲义：S. Gouëzel, E. Lanneau,
+\emph{Un théorème de Kerckhoff, Masur et Smillie : Unique ergodicité sur les surfaces plates},
+\href{https://arxiv.org/abs/math/0611827}{arXiv:math/0611827}。
+\end{thebibliography}
+
+\vspace{5mm}
+\begin{focusbox}
+\textbf{一句话回看。}\quad 将每个碰撞替换为进入正确的镜像副本，用平移坐标粘边，四份自由角区决定零点，Euler 特征数决定 genus；再保留整数格子编号，就找回了无限森林。
+\end{focusbox}
+\end{document}
