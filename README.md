@@ -17,7 +17,7 @@ Then open <http://localhost:8000/>. Stop the server with `Ctrl-C`.
 ## Structure
 
 - `index.html` — homepage and current work;
-- `research.html` — research directions, public notes, and selected talks;
+- `research.html` — research directions, public notes, talks, schools, and conferences;
 - `talks.html` and `notes.html` — compatibility redirects into `research.html`;
 - `projects.html` — mathematical software, games, and creative work;
 - `quant-lab/` — a dependency-free Chinese paper-portfolio and quant-learning prototype;
@@ -37,11 +37,12 @@ JavaScript just to navigate.
 
 ## Adding content
 
-### A note or talk
+### A note, talk, school, or conference
 
 Add checked public material to the corresponding section of `research.html`.
 Notes should state their language and scope; talks should link only to files
-that are genuinely public.
+that are genuinely public. Event listings should link to the organizer's page
+when one is available.
 
 ### A project
 
