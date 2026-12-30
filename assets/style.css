@@ -129,7 +129,7 @@ main.home-main { width: min(calc(100% - 3rem), 1020px); }
 .academic-hero .bio p { color: #414c5a; font-size: 1rem; line-height: 1.75; }
 .academic-profile { padding-left: 1.6rem; border-left: 1px solid var(--line); }
 .academic-profile .portrait-frame { width: 100%; margin: 0 0 1.65rem; }
-.academic-profile .portrait-frame img { aspect-ratio: 4 / 5; object-position: center 32%; }
+.academic-profile .portrait-frame img { aspect-ratio: 4 / 5; object-position: center top; }
 .profile-facts { margin: 0; }
 .profile-facts > div { padding: .8rem 0; border-top: 1px solid var(--line); }
 .profile-facts dt,

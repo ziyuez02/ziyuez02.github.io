@@ -60,8 +60,8 @@ to `sitemap.xml` only after author review.
 ## Before publishing
 
 - Confirm the public wording of the affiliation and the `2025—present` dates.
-- `assets/profile.jpg` is the selected second portrait supplied on 2026-09-14;
-  replace it only if Ziyue later chooses a different public image.
+- `assets/profile.jpg` is the close-up portrait selected on 2026-12-30. The
+  other original photos are stored outside this public repository.
 - Confirm that `zhouziyue53@gmail.com` should be displayed publicly.
 - Proofread the English text in your own voice.
 - Review each note or slide before adding a link. Internal supervision files,
